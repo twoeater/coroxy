@@ -1,0 +1,33 @@
+# Publish only source code and build inputs from project directories.
+*
+!/.gitignore
+!/*.ps1
+!/runtime-files.json
+!/build-notices.json
+!/monitor/
+!/probe/
+!/test/
+!/unix/
+!/windows/
+!/monitor/*.mjs
+!/monitor/*.py
+!/monitor/*.ps1
+!/probe/*.mjs
+!/probe/*.py
+!/probe/*.ps1
+!/test/*.cs
+!/test/*.ps1
+!/test/*.mjs
+!/test/probe_events_test.py
+!/test/relay_events_test.py
+!/unix/*.cs
+!/unix/*.py
+!/unix/Coroxy.csproj
+!/unix/packages.lock.json
+!/windows/*.cs
+!/windows/*.xaml
+
+# Local experiments and signing material stay private even with source suffixes.
+*.local.*
+*.private.*
+*.secret.*
