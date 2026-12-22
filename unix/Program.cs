@@ -21,11 +21,11 @@ sealed class Program:Application {
                     case "--codex":return Platform.LaunchCli(args.Skip(1).ToArray());
                     case "--status":
                         var health=Platform.Health();
-                        Console.WriteLine($"Coroxy 2.2.1 | {RuntimeInformation.RuntimeIdentifier} | agent={Platform.Active(health)} | ready={Platform.Ready()} | auto={Platform.Enabled}");
+                        Console.WriteLine($"Coroxy 2.2.2 | {RuntimeInformation.RuntimeIdentifier} | agent={Platform.Active(health)} | ready={Platform.Ready()} | auto={Platform.Enabled}");
                         return Platform.Ready()?0:1;
                     case "--self-test":return Diagnostics.Test();
                     case "--preview" when args.Length==2:Preview=args[1];break;
-                    case "--version":Console.WriteLine("Coroxy 2.2.1 "+RuntimeInformation.RuntimeIdentifier);return 0;
+                    case "--version":Console.WriteLine("Coroxy 2.2.2 "+RuntimeInformation.RuntimeIdentifier);return 0;
                     default:if(!args[0].StartsWith("-psn_"))return 2;break;
                 }
             }

@@ -46,8 +46,8 @@ namespace Coroxy.Probe {
         return false;
     }
     static string Mitm(string root) {
-        // mitmdump 12.2.3 x64, same binary pinned by runtime-files.json.
-        const string expected="66121020AFDAF676CA076E851F1FCDF5399D4C4AD707DF4C1B2D5143A739CDB1";
+        // mitmdump 12.3.2 x64, same binary pinned by runtime-files.json.
+        const string expected="3DBD3C56FAF63E4150F71EC1F42436BD03CBE132DD2CDA59DCF99F4CF297F60E";
         foreach(var file in new[]{
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),@"mitmproxy\bin\mitmdump.exe"),
             Path.GetFullPath(Path.Combine(root,@"..\Coroxy\runtime\mitmdump.exe")),

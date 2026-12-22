@@ -7,16 +7,17 @@ Keep their notices and license files with redistributed copies of the correspond
 
 ## Bundled proxy
 
-Coroxy runs `mitmdump` from [mitmproxy 12.2.3](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.2.3)
-as a separate process. The Windows build bundles the executable and its selected runtime files.
+Coroxy runs `mitmdump` from [mitmproxy 12.3.2](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.2)
+as a separate process. Intel Macs use [mitmproxy 12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1),
+the last release with a prebuilt x86-64 macOS bundle. The Windows build bundles the executable and its selected runtime files.
 The Ubuntu build extracts the standalone executable. The macOS build includes the upstream
 `mitmproxy.app` bundle and runs the `mitmdump` executable inside it.
 
 The notices below are reproduced from the upstream license files distributed with Coroxy.
 
-### mitmproxy v12.2.3 (MIT)
+### mitmproxy v12.3.2 and v12.3.1 (MIT)
 
-[Upstream license](https://github.com/mitmproxy/mitmproxy/blob/v12.2.3/LICENSE) · `notices/mitmproxy.txt`
+[Upstream license](https://github.com/mitmproxy/mitmproxy/blob/v12.3.2/LICENSE) · `notices/mitmproxy.txt`
 
 ```text
 Copyright (c) 2013, Aldo Cortesi. All rights reserved.
@@ -40,9 +41,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### mitmproxy_rs v0.12.0 (MIT)
+### mitmproxy_rs v0.12.16 and v0.12.15 (MIT)
 
-[Upstream license](https://github.com/mitmproxy/mitmproxy_rs/blob/v0.12.0/LICENSE) · `notices/mitmproxy-rs.txt`
+[Upstream license](https://github.com/mitmproxy/mitmproxy_rs/blob/v0.12.16/LICENSE) · `notices/mitmproxy-rs.txt`
 
 ```text
 Copyright (c) 2022, Fabio Valentini and Maximilian Hils

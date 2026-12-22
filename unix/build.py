@@ -23,10 +23,11 @@ cache.mkdir(mode=0o700, parents=True, exist_ok=True)
 scratch = tempfile.TemporaryDirectory(prefix="build-", dir=cache)
 work = Path(scratch.name)
 runtime = {
-    "linux-x64": ("linux-x86_64", "2e95286b618fa6fd33e5e62a78c2e5112571d85f42ec2bac29b97ee242bdb5c5"),
-    "linux-arm64": ("linux-aarch64", "b358643a6c4f4b39e33d985350f660b724fece95687d7daa899ef0c4e211f681"),
-    "osx-arm64": ("macos-arm64", "0a09ee3b82569e8985aff8186e4792618b8e5d0c766098db093d09a87d4b013a"),
-    "osx-x64": ("macos-x86_64", "7998187f5a0d399ab796af4523d3ad830ebe690726a41bc3e1df47a8e477a641"),
+    "linux-x64": ("12.3.2", "linux-x86_64", "76d44fbaaf15eeedad04477e768de6e13053ce03ca137be9676c1a90d80e4042"),
+    "linux-arm64": ("12.3.2", "linux-aarch64", "5fb889f1366628d15ebbdfd713a82548fa76a2e94cc4e64dcb41b76dea1148a3"),
+    "osx-arm64": ("12.3.2", "macos-arm64", "4ed01ce49be12ba56c0f07f209fd720bfaeab97309e8567709b02078b2971bd8"),
+    # Upstream discontinued Intel macOS binaries after 12.3.1.
+    "osx-x64": ("12.3.1", "macos-x86_64", "f4cf5e563e7068af297a27be97686f58917760d3c0dcc6a997ca83f6f5ffb3db"),
 }
 
 
@@ -55,27 +56,31 @@ def icon_svg(size):
     ).encode("ascii")
 
 
-def make_icns(dest):
+def icon_png(size):
     # Rasterize the same vector application icon used by the Linux desktop entry.
     rsvg = ct.CDLL("librsvg-2.so.2")
     cairo = ct.CDLL("libcairo.so.2")
     rsvg.rsvg_handle_new_from_data.restype = ct.c_void_p
     cairo.cairo_image_surface_create.restype = ct.c_void_p
     cairo.cairo_create.restype = ct.c_void_p
+    svg = icon_svg(size)
+    handle = ct.c_void_p(rsvg.rsvg_handle_new_from_data(svg,ct.c_size_t(len(svg)),None))
+    surface = ct.c_void_p(cairo.cairo_image_surface_create(0,size,size))
+    context = ct.c_void_p(cairo.cairo_create(surface))
+    path = work/"icon.png"
+    if not rsvg.rsvg_handle_render_cairo(handle,context) or cairo.cairo_surface_write_to_png(surface,os.fsencode(path)):
+        raise RuntimeError("icon")
+    cairo.cairo_destroy(context)
+    cairo.cairo_surface_destroy(surface)
+    rsvg.g_object_unref(handle)
+    return path.read_bytes()
+
+
+def make_icns(dest):
     chunks = []
     for kind, size in [(b"icp4",16),(b"icp5",32),(b"icp6",64),(b"ic07",128),
                        (b"ic08",256),(b"ic09",512),(b"ic10",1024)]:
-        svg = icon_svg(size)
-        handle = ct.c_void_p(rsvg.rsvg_handle_new_from_data(svg,ct.c_size_t(len(svg)),None))
-        surface = ct.c_void_p(cairo.cairo_image_surface_create(0,size,size))
-        context = ct.c_void_p(cairo.cairo_create(surface))
-        path = work/"icon.png"
-        if not rsvg.rsvg_handle_render_cairo(handle,context) or cairo.cairo_surface_write_to_png(surface,os.fsencode(path)):
-            raise RuntimeError("icon")
-        cairo.cairo_destroy(context)
-        cairo.cairo_surface_destroy(surface)
-        rsvg.g_object_unref(handle)
-        data = path.read_bytes()
+        data = icon_png(size)
         chunks.append(struct.pack(">4sI",kind,len(data)+8)+data)
     data = b"".join(chunks)
     dest.write_bytes(struct.pack(">4sI",b"icns",len(data)+8)+data)
@@ -145,9 +150,9 @@ def verify_local_signature(contents):
 
 
 def bundle(rid, publish):
-    platform, checksum = runtime[rid]
-    file = "mitmproxy-12.2.3-"+platform+".tar.gz"
-    archive = fetched(file, "https://downloads.mitmproxy.org/12.2.3/"+file, checksum)
+    version, platform, checksum = runtime[rid]
+    file = f"mitmproxy-{version}-{platform}.tar.gz"
+    archive = fetched(file, f"https://downloads.mitmproxy.org/{version}/{file}", checksum)
     stage = work/rid
     stage.mkdir()
     if rid.startswith("linux"):
@@ -169,11 +174,11 @@ def bundle(rid, publish):
         (apps/"coroxy.desktop").write_text("[Desktop Entry]\nType=Application\nName=Coroxy\nComment=ChatGPT and Codex usage monitor\nExec=/opt/coroxy/Coroxy\nIcon=coroxy\nTerminal=false\nCategories=Utility;Development;\n")
         (stage/"DEBIAN").mkdir()
         (stage/"DEBIAN/control").write_text(
-            "Package: coroxy\nVersion: 2.2.1-1\nSection: utils\nPriority: optional\nArchitecture: "+arch+"\n"
+            "Package: coroxy\nVersion: 2.2.2-1\nSection: utils\nPriority: optional\nArchitecture: "+arch+"\n"
             "Maintainer: Coroxy Project <coroxy@localhost>\n"
             "Depends: libc6 (>= 2.35), libstdc++6, libgcc-s1, libsqlite3-0, libfontconfig1, libx11-6, libice6, libsm6, libxext6, libxi6, libxrandr2, libxcursor1, libxrender1, libxfixes3, libdbus-1-3, libssl3 | libssl3t64, libicu70 | libicu74 | libicu76 | libicu78, zlib1g, ca-certificates\n"
             "Description: Coroxy local ChatGPT and Codex monitor\n Desktop dashboard and per-user relay with embedded .NET and mitmdump.\n")
-        name="coroxy_2.2.1-1_"+arch+".deb"
+        name="coroxy_2.2.2-1_"+arch+".deb"
         subprocess.run(["dpkg-deb","--root-owner-group","-Zzstd","-z7","--build",stage,work/name],check=True)
     else:
         app = stage/"Coroxy.app"
@@ -185,7 +190,7 @@ def bundle(rid, publish):
         make_icns(contents/"Resources/Coroxy.icns")
         (contents/"Info.plist").write_bytes(plistlib.dumps({
             "CFBundleName":"Coroxy","CFBundleDisplayName":"Coroxy","CFBundleExecutable":"Coroxy",
-            "CFBundleIdentifier":"local.coroxy.desktop","CFBundleVersion":"221","CFBundleShortVersionString":"2.2.1",
+            "CFBundleIdentifier":"local.coroxy.desktop","CFBundleVersion":"222","CFBundleShortVersionString":"2.2.2",
             "CFBundlePackageType":"APPL","CFBundleIconFile":"Coroxy.icns","CFBundleDevelopmentRegion":"ko",
             "NSHighResolutionCapable":True,"LSMinimumSystemVersion":"14.0","NSPrincipalClass":"NSApplication"}))
         with tarfile.open(archive) as t:
@@ -196,7 +201,7 @@ def bundle(rid, publish):
         assert sha(helper)==before
         subprocess.run([signer,"verify",helper],check=True)
         verify_local_signature(contents)
-        name="Coroxy-2.2.1-macOS-"+("AppleSilicon" if rid=="osx-arm64" else "Intel")+".zip"
+        name="Coroxy-2.2.2-macOS-"+("AppleSilicon" if rid=="osx-arm64" else "Intel")+".zip"
         write_zip(app,work/name)
     copy_file(work/name,output/name)
     print(sha(output/name),name,flush=True)
@@ -224,6 +229,7 @@ if __name__=="__main__":
     for f in (repo/"windows").glob("*.cs"):
         copy_file(f,project.parent/"windows"/f.name)
     copy_file(font,project/"Assets/NotoSansKR-Regular.otf")
+    (project/"Assets/Coroxy.png").write_bytes(icon_png(64))
     subprocess.run(["dotnet","restore","--locked-mode"],cwd=project,check=True)
     for rid in targets:
         publish=work/"publish"/rid
@@ -231,5 +237,5 @@ if __name__=="__main__":
         subprocess.run(["dotnet","publish","-c","Release","-r",rid,"--self-contained","--no-restore","-o",publish,"-v:q",*flags],cwd=project,check=True)
         bundle(rid,publish)
     if len(targets)==4:
-        paths=sorted(list(output.glob("coroxy_2.2.1-1_*.deb"))+list(output.glob("Coroxy-2.2.1-macOS-*.zip")))
+        paths=sorted(list(output.glob("coroxy_2.2.2-1_*.deb"))+list(output.glob("Coroxy-2.2.2-macOS-*.zip")))
         (output/"SHA256SUMS").write_text("".join(sha(p)+"  "+p.name+"\n" for p in paths))

@@ -15,7 +15,7 @@ using Avalonia.Threading;
 
 namespace Coroxy;
 
-sealed class Dashboard:Window {
+sealed partial class Dashboard:Window {
     const string Navy="#11263B",Ink="#1B354D",Muted="#587087",Teal="#006E60",Surface="#F1F5F9";
     readonly string path;
     readonly bool demo=Program.Preview!=null;
@@ -118,6 +118,7 @@ sealed class Dashboard:Window {
         foreach(var b in new[]{source,period,effort,speed,state})b.SelectionChanged+=(_,_)=>{if(!updating){turn="";hold=false;Render();}};
         search.TextChanged+=(_,_)=>{turn=active="";hold=false;Render();};
         timer.Tick+=(_,_)=>Tick();
+        if(!demo)BindTray();
         Closed+=(_,_)=>timer.Stop();
         if(demo){ShowInTaskbar=false;ShowActivated=false;Position=new PixelPoint(-8000,-8000);}
         Opened+=async (_,_)=>{
@@ -252,7 +253,7 @@ sealed class Dashboard:Window {
         var stack=new StackPanel{Margin=new Thickness(22),Spacing=9};w.Content=stack;
         var header=Text("",17,Ink,true);var info=Text("",12,Muted);var msg=Text("",13,Teal,true);msg.TextWrapping=TextWrapping.Wrap;
         void Update(){
-            header.Text="Coroxy 2.2.1   ·   "+(Platform.Ready()?"프록시 준비됨":"프록시 연결 대기");
+            header.Text="Coroxy 2.2.2   ·   "+(Platform.Ready()?"프록시 준비됨":"프록시 연결 대기");
             info.Text="자동 실행 "+(Platform.Enabled?"켜짐":"꺼짐")+"    ·    "+Platform.Forward+"    ·    "+Health("mode","—")+
                 "\n최근 Codex "+Entry.At(Entry.L(Health("callLast")))+"    ·    일반 채팅 "+Entry.At(Entry.L(Health("chatLast")));
             if(Entry.Quota(health)!="")info.Text+="\n"+Entry.Quota(health);

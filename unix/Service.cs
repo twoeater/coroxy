@@ -111,7 +111,7 @@ static class UnixService {
         void Update(bool up){
             long now=up?Stats.Time():0;
             s.Db.Transaction(()=>{
-                s.Health("beat",now);s.Health("revision",s.Revision);s.Health("version","2.2.1");s.Health("mode",mode);
+                s.Health("beat",now);s.Health("revision",s.Revision);s.Health("version","2.2.2");s.Health("mode",mode);
                 s.Health("regular",up&&proxy.Ready?"ready":"offline");
             });
             Platform.Write(path,JsonSerializer.Serialize(new{pid=Environment.ProcessId,mode,beat=now,regular=up&&proxy.Ready}));

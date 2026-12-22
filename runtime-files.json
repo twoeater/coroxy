@@ -1,71 +1,79 @@
 [
   {
     "name": "mitmdump.exe",
-    "sha256": "66121020AFDAF676CA076E851F1FCDF5399D4C4AD707DF4C1B2D5143A739CDB1"
+    "sha256": "3DBD3C56FAF63E4150F71EC1F42436BD03CBE132DD2CDA59DCF99F4CF297F60E"
+  },
+  {
+    "name": "_internal/_argon2_cffi_bindings/_ffi.pyd",
+    "sha256": "9385A442E1CE2F67375A72C07472EE56AF5CB03D436E4EF2E7B7E2ADE0FE93D3"
   },
   {
     "name": "_internal/_asyncio.pyd",
-    "sha256": "13B374175108C266F4A5BDF907F990D0CCD5B486D0313856E08A60BA9BF856CF"
+    "sha256": "FB0768CC8B00CEE43638BEA2770CAE08F2076298EC3DB07634818448B6AD67C9"
   },
   {
-    "name": "_internal/_brotli.cp314-win_amd64.pyd",
-    "sha256": "44F02BCF2B15519A487CF653E16B5F9C65F26D0BE559592878988AD47148FC5E"
+    "name": "_internal/_brotli.cp315-win_amd64.pyd",
+    "sha256": "D5A500F0668010EA1A441796A925C9E00A513350DDC4BE3B7F02FF0B7936A41F"
   },
   {
     "name": "_internal/_bz2.pyd",
-    "sha256": "33641A8AD0403473D678C7435197D49550FC5185BA7979FB16AB80256B1F9072"
+    "sha256": "2AE45B2FF932DC8A864C862D8150EB3F5B55E60E3E74EC554C4F52C4F1AD81E0"
   },
   {
-    "name": "_internal/_cffi_backend.cp314-win_amd64.pyd",
-    "sha256": "58BBE1EB15F9AB8E9EA45715A8311E2366B360D910A4685448BDD728D5177A01"
+    "name": "_internal/_cffi_backend.cp315-win_amd64.pyd",
+    "sha256": "41F528CDA715179BED45BE6913F48AA07AE34C2C04F7EBBD74740632096D213D"
   },
   {
     "name": "_internal/_ctypes.pyd",
-    "sha256": "79967D8614F735CC62B81649641FD8D0414CA66D3D6656FA7788334BBDBBD35B"
+    "sha256": "8BB22628AE859877B1CF55381C1A8CF54BB0AA70C56295053BC3303262E21C87"
   },
   {
     "name": "_internal/_decimal.pyd",
-    "sha256": "1F4A8CA9814508D3597992173FDF4DB312F3B970F6BAEB053B9D8C3087F907E7"
+    "sha256": "93360BA1650BF5F1A673AAC22D444AD2D33A039550926F325AD19DAFD950E04C"
   },
   {
     "name": "_internal/_hashlib.pyd",
-    "sha256": "58C5C9FF93F989E2A233B8C5E06420EA73DD6C013E1F08D996FB0F2828EBA0AA"
+    "sha256": "3CFB95355576805D6362B878D2207E254125887FCE12FF8199BECAB34BEB0694"
   },
   {
     "name": "_internal/_lzma.pyd",
-    "sha256": "A01F1927ADAA60ADCFBE3B0314205A528CB9DD5A93B7E61CB284EDDEE9B0B347"
+    "sha256": "D9033E94387AA70777D23514263D342486899256FFC14478BE6BB1E6A0B05683"
   },
   {
     "name": "_internal/_multiprocessing.pyd",
-    "sha256": "A88475C4CBA47977EEF5756C217C79441C53CF57D0B05441DE87744313E2898B"
+    "sha256": "DF1C1A1226A481DB6536B6ED697150BC6A34052E4C2CC2DDDE59EBDA84A68FD6"
   },
   {
     "name": "_internal/_overlapped.pyd",
-    "sha256": "43B9E0BDC41646FC363F144BF050600DAB647CE9E7C251A2B6D0E75358CB10CF"
+    "sha256": "077D6A9CE8A3D379A06D78AC4BE2EFCF35006FFF6CD5BE4CD5F574D83E7A9C01"
   },
   {
     "name": "_internal/_queue.pyd",
-    "sha256": "2A7BB0A53E86AE4982A6F64E2570137829A0BE66537BB1C166913AF273EDBF0C"
+    "sha256": "00206E5EA1BE8B648CA07D1E68EE244A8D0EE1F4126661187DBE3551C68F6E3B"
   },
   {
     "name": "_internal/_socket.pyd",
-    "sha256": "435A86973131C5D5DC90F828E72D7BB0607578A48AB5BC5377F4A280A6BEB8F7"
+    "sha256": "BA52C110C0CBC429ADD306ACCCF86DD2F77C777A9DB68DF7CDDFC4489E91BCE7"
   },
   {
     "name": "_internal/_ssl.pyd",
-    "sha256": "06F51FBE150C831AF619890EEA2D9FCA9CE8B49758BFE3F382883551C592E6B3"
+    "sha256": "A9C54EC4D115597880E0E44FF26B740328D0388A777DFB613D3AA2EB66B31E49"
   },
   {
     "name": "_internal/_uuid.pyd",
-    "sha256": "35F26F7F55DED30DA92ED30258FB9624A7398BA3EADEE134813133C560FCBBAE"
+    "sha256": "A3380826957922FAE7350F5EA64FFACE688BF55C79E086823A4B1D50455A9BFA"
   },
   {
     "name": "_internal/_wmi.pyd",
-    "sha256": "ECCB72A070D63F0DDDE054C7A15D375B11B1DFC3362452C55CCABB487DEE87FC"
+    "sha256": "0650BF237B3F556BA844BA372FEF6DE1B65D618A608014405360AEF83F8A4E34"
   },
   {
     "name": "_internal/_zstd.pyd",
-    "sha256": "E5924E2985186797668DD3B2E1EFEB9313459258A4564DBF5499935C7EBD44E7"
+    "sha256": "A977471EDF7B6712A9E89ADA98B79B1973C79740632F820B67365F242B5E05CC"
+  },
+  {
+    "name": "_internal/aioquic/_buffer.pyd",
+    "sha256": "3BB167D22DCCC6A253903442FB32C66A88E0CF2044AFA361F190B08CBE634778"
   },
   {
     "name": "_internal/api-ms-win-core-console-l1-1-0.dll",
@@ -236,64 +244,12 @@
     "sha256": "D8BA5F17B9FFCBF3AEAF3FA1DA226832D2FA90F81ACCE0CD669464E76CE434AC"
   },
   {
-    "name": "_internal/base_library.zip",
-    "sha256": "B6A39E27E004E4CA3F124BD26D5FAE3AE890EFE4E7767B2128778BB6EB0D64A4"
-  },
-  {
-    "name": "_internal/libcrypto-3.dll",
-    "sha256": "EAF6D613B95B61A39558D84C50E72630A66C99914292DF88E7B54EBD60C5BD34"
-  },
-  {
-    "name": "_internal/libffi-8.dll",
-    "sha256": "EFF52743773EB550FCC6CE3EFC37C85724502233B6B002A35496D828BD7B280A"
-  },
-  {
-    "name": "_internal/libssl-3.dll",
-    "sha256": "CF1A5FDCEFA3DAF69041F31F98ECE1D7911CA4FCB8E9F1043B4D0F459AE4C936"
-  },
-  {
-    "name": "_internal/pyexpat.pyd",
-    "sha256": "05530AFC9CBFE68C28C052EEC159B852E731316007E1F52E0A31412E4EDA07F9"
-  },
-  {
-    "name": "_internal/python3.dll",
-    "sha256": "1DD696F02326E32E67B52C25B249B3ACCE3238176212D16E8FB1A050A1455AE9"
-  },
-  {
-    "name": "_internal/python314.dll",
-    "sha256": "A07F7D09C3121492BB066535C6D0811DF5FBC2090CBCA7031A97BB47CE1480C9"
-  },
-  {
-    "name": "_internal/select.pyd",
-    "sha256": "56441C3148743A0890986CCDF93FEA8174155B0EE84DB2493151F075D8E7C51A"
-  },
-  {
-    "name": "_internal/ucrtbase.dll",
-    "sha256": "2E5FB14B7BF8540278F3614A12F0226E56A7CC9E64B81CBD976C6FCF2F71CBFB"
-  },
-  {
-    "name": "_internal/unicodedata.pyd",
-    "sha256": "58013696B4F08717AEE2885AEFA24031F4B18B3E62FAA8125248CC3E0A86AF2A"
-  },
-  {
-    "name": "_internal/VCRUNTIME140_1.dll",
-    "sha256": "6A99BC0128E0C7D6CBBF615FCC26909565E17D4CA3451B97F8987F9C6ACBC6C8"
-  },
-  {
-    "name": "_internal/VCRUNTIME140.dll",
-    "sha256": "052AD6A20D375957E82AA6A3C441EA548D89BE0981516CA7EB306E063D5027F4"
-  },
-  {
-    "name": "_internal/aioquic/_buffer.pyd",
-    "sha256": "48168BCB2EEAE913C8B399B5B3B2B20F4FD9375329594D81656BB88B42D105C3"
-  },
-  {
-    "name": "_internal/aioquic/_crypto.pyd",
-    "sha256": "CC25E7412B1842507CA5F3C820C630BA87AD5C78ED2F1937486BE8A4E5177A33"
-  },
-  {
     "name": "_internal/argon2_cffi-25.1.0.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+  },
+  {
+    "name": "_internal/argon2_cffi-25.1.0.dist-info/licenses/LICENSE",
+    "sha256": "B6944D386E87CCF49D9632DA083685A4B7624733E686A7FE283DD2D428341D77"
   },
   {
     "name": "_internal/argon2_cffi-25.1.0.dist-info/METADATA",
@@ -312,12 +268,12 @@
     "sha256": "AAD0B0A12256807936D52D4A6F88A1773236AE527564A688BAB4E3FE780E8724"
   },
   {
-    "name": "_internal/argon2_cffi-25.1.0.dist-info/licenses/LICENSE",
-    "sha256": "B6944D386E87CCF49D9632DA083685A4B7624733E686A7FE283DD2D428341D77"
-  },
-  {
     "name": "_internal/attrs-25.4.0.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+  },
+  {
+    "name": "_internal/attrs-25.4.0.dist-info/licenses/LICENSE",
+    "sha256": "882115C95DFC2AF1EEB6714F8EC6D5CBCABF667CAFF8729F42420DA63F714E9F"
   },
   {
     "name": "_internal/attrs-25.4.0.dist-info/METADATA",
@@ -336,8 +292,8 @@
     "sha256": "AAD0B0A12256807936D52D4A6F88A1773236AE527564A688BAB4E3FE780E8724"
   },
   {
-    "name": "_internal/attrs-25.4.0.dist-info/licenses/LICENSE",
-    "sha256": "882115C95DFC2AF1EEB6714F8EC6D5CBCABF667CAFF8729F42420DA63F714E9F"
+    "name": "_internal/base_library.zip",
+    "sha256": "3EE836C2A2C540EB0C64082EA056C75D89091145E16E24D25F926B68DAFDBB87"
   },
   {
     "name": "_internal/bcrypt/_bcrypt.pyd",
@@ -345,135 +301,95 @@
   },
   {
     "name": "_internal/certifi/cacert.pem",
-    "sha256": "4F3975FF30ABBF35443B486064AE8BCB41DFF707FFDF576C76D292FB458AA0A9"
+    "sha256": "BB92C6AC31C92F4F553BFFD6BF093DB02C858C23E111B0B4DF9BAFA3FDBE00D1"
   },
   {
     "name": "_internal/certifi/py.typed",
     "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
   },
   {
-    "name": "_internal/charset_normalizer/md__mypyc.cp314-win_amd64.pyd",
-    "sha256": "7D28DAD4BE5242B16E17E75D94BB1117451754F95C8749AAE554CAA6973D1C6F"
-  },
-  {
-    "name": "_internal/charset_normalizer/md.cp314-win_amd64.pyd",
-    "sha256": "394271CA355A08EFF4E268EFEF85F3F817BCC7D8661AC655CB47F24132E7EEDF"
-  },
-  {
-    "name": "_internal/click-8.3.1.dist-info/INSTALLER",
+    "name": "_internal/click-8.5.1.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
   },
   {
-    "name": "_internal/click-8.3.1.dist-info/METADATA",
-    "sha256": "5D9781ACC004D2085313CF128DFAD20EE4B2342A413E9971251D6D6F00FDA198"
-  },
-  {
-    "name": "_internal/click-8.3.1.dist-info/RECORD",
-    "sha256": "DFF6B00633C0A5E3C58114A465B95B8F570CDABE98E59D713B53D700066BBF41"
-  },
-  {
-    "name": "_internal/click-8.3.1.dist-info/REQUESTED",
-    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
-  },
-  {
-    "name": "_internal/click-8.3.1.dist-info/WHEEL",
-    "sha256": "1B68144734C4B66791F27ADD5D425F3620775585718A03D0F9B110BA3A4D88DB"
-  },
-  {
-    "name": "_internal/click-8.3.1.dist-info/licenses/LICENSE.txt",
+    "name": "_internal/click-8.5.1.dist-info/licenses/LICENSE.txt",
     "sha256": "9A8AD106A394E853BFE21F42F4E72D592819A22805D991B5F3275029292B658D"
   },
   {
-    "name": "_internal/cryptography/hazmat/bindings/_rust.pyd",
-    "sha256": "6AAA6418AEB6B063FE94D0F9FF240C60918CCAA9F95D21EC666719B248835233"
+    "name": "_internal/click-8.5.1.dist-info/METADATA",
+    "sha256": "63D23E734A4C63191D956C85A399291729141377C9AF847DCD2B4B450E0B81CC"
   },
   {
-    "name": "_internal/cryptography-46.0.4.dist-info/INSTALLER",
-    "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+    "name": "_internal/click-8.5.1.dist-info/RECORD",
+    "sha256": "9E724411879C4A1987F62C7C6E7EFC34631C3618884D2133D783B729F2423421"
   },
   {
-    "name": "_internal/cryptography-46.0.4.dist-info/METADATA",
-    "sha256": "23772263D659F0D86BA11A8DE47E7E437DF320DC4C531054AEC18097F35CFC62"
-  },
-  {
-    "name": "_internal/cryptography-46.0.4.dist-info/RECORD",
-    "sha256": "1F67BE35371A0BAD30157263612D4DA266949882FD69B00B9BE7171DC7A42DDD"
-  },
-  {
-    "name": "_internal/cryptography-46.0.4.dist-info/REQUESTED",
+    "name": "_internal/click-8.5.1.dist-info/REQUESTED",
     "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
   },
   {
-    "name": "_internal/cryptography-46.0.4.dist-info/WHEEL",
-    "sha256": "F2111FF0DCCCD459E633BEC08D5B7987C9C3B9890DDD4A99EFD2E82001D77911"
-  },
-  {
-    "name": "_internal/cryptography-46.0.4.dist-info/licenses/LICENSE",
-    "sha256": "3E0C7C091A948B82533BA98FD7CBB40432D6F1A9ACBF85F5922D2F99A93AE6BB"
-  },
-  {
-    "name": "_internal/cryptography-46.0.4.dist-info/licenses/LICENSE.APACHE",
-    "sha256": "AAC73B3148F6D1D7111DBCA32099F68D26C644C6813AE1E4F05F6579AA2663FE"
-  },
-  {
-    "name": "_internal/cryptography-46.0.4.dist-info/licenses/LICENSE.BSD",
-    "sha256": "602C4C7482DE6479DD2E9793CDA275E5E63D773DACD1ECA689232AB7008FB4FB"
-  },
-  {
-    "name": "_internal/flask-3.1.2.dist-info/entry_points.txt",
-    "sha256": "6C13FB853392E5FCFDCCBB42EEC3E87C164094C904BC1C6EECAA92EA5E65BDCE"
-  },
-  {
-    "name": "_internal/flask-3.1.2.dist-info/INSTALLER",
-    "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
-  },
-  {
-    "name": "_internal/flask-3.1.2.dist-info/METADATA",
-    "sha256": "A1183ADC300021CA0B02BEE4CD380810A7E6F3FE07313469996988A6D758FE3B"
-  },
-  {
-    "name": "_internal/flask-3.1.2.dist-info/RECORD",
-    "sha256": "AA43DDC3D39FA53E95BDDC9E40794927D70DEB16F48CC0731461DFE56FF3E016"
-  },
-  {
-    "name": "_internal/flask-3.1.2.dist-info/REQUESTED",
-    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
-  },
-  {
-    "name": "_internal/flask-3.1.2.dist-info/WHEEL",
+    "name": "_internal/click-8.5.1.dist-info/WHEEL",
     "sha256": "1B68144734C4B66791F27ADD5D425F3620775585718A03D0F9B110BA3A4D88DB"
   },
   {
-    "name": "_internal/flask-3.1.2.dist-info/licenses/LICENSE.txt",
-    "sha256": "489A8E1108509ED98A37BB983E11E0F7E1D31F0BD8F99A79C8448E7FF37D07EA"
+    "name": "_internal/cryptography/hazmat/bindings/_rust.pyd",
+    "sha256": "4EE475CEA79DDF074DAF11CE0ACC997101B3EBF49471D991C3695639994FF32A"
   },
   {
-    "name": "_internal/h2-4.3.0.dist-info/INSTALLER",
+    "name": "_internal/flask-3.1.3.dist-info/entry_points.txt",
+    "sha256": "6C13FB853392E5FCFDCCBB42EEC3E87C164094C904BC1C6EECAA92EA5E65BDCE"
+  },
+  {
+    "name": "_internal/flask-3.1.3.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
   },
   {
-    "name": "_internal/h2-4.3.0.dist-info/METADATA",
-    "sha256": "B2F47F8201491420642C229E5FCBCBD5576C7AFD023264DCB59B5EB22DCBB265"
+    "name": "_internal/flask-3.1.3.dist-info/licenses/LICENSE.txt",
+    "sha256": "489A8E1108509ED98A37BB983E11E0F7E1D31F0BD8F99A79C8448E7FF37D07EA"
   },
   {
-    "name": "_internal/h2-4.3.0.dist-info/RECORD",
-    "sha256": "0EB83D58050E02212DC0F58042C3E7DF1A4D00249126139CA2BA56C12E7CCCA4"
+    "name": "_internal/flask-3.1.3.dist-info/METADATA",
+    "sha256": "AA6760ED6F545704474D70733E4A63A7F1481E376973EDC896A13D02A7224C7C"
   },
   {
-    "name": "_internal/h2-4.3.0.dist-info/REQUESTED",
+    "name": "_internal/flask-3.1.3.dist-info/RECORD",
+    "sha256": "8B7B145A72494BC32D809705EFC96C30DA8F7A738ED207DF1EA1119AC328A3C4"
+  },
+  {
+    "name": "_internal/flask-3.1.3.dist-info/REQUESTED",
     "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
   },
   {
-    "name": "_internal/h2-4.3.0.dist-info/top_level.txt",
+    "name": "_internal/flask-3.1.3.dist-info/WHEEL",
+    "sha256": "1B68144734C4B66791F27ADD5D425F3620775585718A03D0F9B110BA3A4D88DB"
+  },
+  {
+    "name": "_internal/h2-4.4.1.dist-info/INSTALLER",
+    "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+  },
+  {
+    "name": "_internal/h2-4.4.1.dist-info/licenses/LICENSE",
+    "sha256": "7A65A5AF0CBABF1C16251C7C6B2B7CB46D16A7222E79975B9B61FCD66A2E3F28"
+  },
+  {
+    "name": "_internal/h2-4.4.1.dist-info/METADATA",
+    "sha256": "B17F68F6127946C3B748EA5728A9B172589EDE2B9CEBFA353DD5F05263096C7F"
+  },
+  {
+    "name": "_internal/h2-4.4.1.dist-info/RECORD",
+    "sha256": "4C3AFACBF4CA62C1C9A178C1A4A6D7441DEBCFF0170FE1BAC8A4E497DA3F95F5"
+  },
+  {
+    "name": "_internal/h2-4.4.1.dist-info/REQUESTED",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "name": "_internal/h2-4.4.1.dist-info/top_level.txt",
     "sha256": "1E2BA5C7C2B12368C550CD5D1BBF8265E4643B78F9D0C07008B1B7E95AEAFA42"
   },
   {
-    "name": "_internal/h2-4.3.0.dist-info/WHEEL",
-    "sha256": "FF309DDCDD65EBD02BC724DBF2BCC4A0FF53A5B61792A44548D383E4EBB19D3B"
-  },
-  {
-    "name": "_internal/h2-4.3.0.dist-info/licenses/LICENSE",
-    "sha256": "7A65A5AF0CBABF1C16251C7C6B2B7CB46D16A7222E79975B9B61FCD66A2E3F28"
+    "name": "_internal/h2-4.4.1.dist-info/WHEEL",
+    "sha256": "2B6EB4118CE7CD7B09601406AA623C553C4476265836F0D9C16F5C061F7EFCC0"
   },
   {
     "name": "_internal/itsdangerous-2.2.0.dist-info/INSTALLER",
@@ -500,12 +416,24 @@
     "sha256": "1196C6921EC87B83E865F450F08D19B8FF5592537F4EF719E83484E546ABE33E"
   },
   {
-    "name": "_internal/markupsafe/_speedups.cp314-win_amd64.pyd",
-    "sha256": "6333DA2F431ABB0D75A6488FF457EFB7BC9E33B6AFC1CE5AD48475FCE2EF5838"
+    "name": "_internal/libcrypto-3.dll",
+    "sha256": "75495FE0E079AB00D49BE740D3C710A0B94E3F74F9648CB7CC9F768FC7F52319"
+  },
+  {
+    "name": "_internal/libffi-8.dll",
+    "sha256": "EFF52743773EB550FCC6CE3EFC37C85724502233B6B002A35496D828BD7B280A"
+  },
+  {
+    "name": "_internal/libssl-3.dll",
+    "sha256": "8957182A9C385BFD9F3F790921DE2DDC614CF91F99EDBED4E9E5446A46504E32"
   },
   {
     "name": "_internal/markupsafe-3.0.3.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+  },
+  {
+    "name": "_internal/markupsafe-3.0.3.dist-info/licenses/LICENSE.txt",
+    "sha256": "489A8E1108509ED98A37BB983E11E0F7E1D31F0BD8F99A79C8448E7FF37D07EA"
   },
   {
     "name": "_internal/markupsafe-3.0.3.dist-info/METADATA",
@@ -513,7 +441,7 @@
   },
   {
     "name": "_internal/markupsafe-3.0.3.dist-info/RECORD",
-    "sha256": "6A286FAC45649D7A14D159789BE7378AACBE14050596F9FACE91FC5D84B565DA"
+    "sha256": "A493AC10BF54F0A951F98DD7C0357992BB01523B50E0A4A5FC0AA52F203D457C"
   },
   {
     "name": "_internal/markupsafe-3.0.3.dist-info/REQUESTED",
@@ -524,20 +452,20 @@
     "sha256": "AB2D0F9637B9209BAFB020637A32728430A310075C0CB2BFD9A81571EC7C67A5"
   },
   {
-    "name": "_internal/markupsafe-3.0.3.dist-info/WHEEL",
-    "sha256": "EE4E96732E7CF222587B995FE4AD3DE4D2E0FAEA014E713E4FC78727DD86E3FE"
+    "name": "_internal/markupsafe-3.0.3.dist-info/uv_build.json",
+    "sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
   },
   {
-    "name": "_internal/markupsafe-3.0.3.dist-info/licenses/LICENSE.txt",
-    "sha256": "4631EC0DB5FD90A547E336817264C6798214338146F8AC94B4A57F96EE8C9EC4"
+    "name": "_internal/markupsafe-3.0.3.dist-info/WHEEL",
+    "sha256": "D202F06196B40B67E1802C5647673C1DA870522A29AA89D5095D30570120E9F1"
+  },
+  {
+    "name": "_internal/markupsafe/_speedups.cp315-win_amd64.pyd",
+    "sha256": "02AD19930D8C0ED8EC9B9D9C911316A5099179C0A2F0DE5660F7CCA014776C53"
   },
   {
     "name": "_internal/mitmproxy/addons/onboardingapp/static/bootstrap.min.css",
     "sha256": "7BA7F6B94246D8A609919F613D8193727B6A1FDC4F8CCF28FF60604841DDE059"
-  },
-  {
-    "name": "_internal/mitmproxy/addons/onboardingapp/static/mitmproxy.css",
-    "sha256": "77C57F13A91CEEE7EFD984B4819E69217E059CF701688E386B2B0EB6F6347268"
   },
   {
     "name": "_internal/mitmproxy/addons/onboardingapp/static/images/favicon.ico",
@@ -548,12 +476,8 @@
     "sha256": "2E69EBE0DCA5914B03E9B2EB4026C753C70F5D4C25F41D9FFFD332B2715D4144"
   },
   {
-    "name": "_internal/mitmproxy/addons/onboardingapp/templates/index.html",
-    "sha256": "83E74E9F387EB3F94EDE28B2703F203A29A4D15F9B1B01466994D3063B34A4B4"
-  },
-  {
-    "name": "_internal/mitmproxy/addons/onboardingapp/templates/layout.html",
-    "sha256": "C4375FAE3CEBD407CD3E7CF294BC79445377CB7C17F4B59B1B67BCC43B39C567"
+    "name": "_internal/mitmproxy/addons/onboardingapp/static/mitmproxy.css",
+    "sha256": "77C57F13A91CEEE7EFD984B4819E69217E059CF701688E386B2B0EB6F6347268"
   },
   {
     "name": "_internal/mitmproxy/addons/onboardingapp/templates/icons/android-brands.svg",
@@ -580,48 +504,32 @@
     "sha256": "23A8161F7C27A7D4D9552F13EE0F4301A753F79D9E29A090D72139118EF96379"
   },
   {
+    "name": "_internal/mitmproxy/addons/onboardingapp/templates/index.html",
+    "sha256": "83E74E9F387EB3F94EDE28B2703F203A29A4D15F9B1B01466994D3063B34A4B4"
+  },
+  {
+    "name": "_internal/mitmproxy/addons/onboardingapp/templates/layout.html",
+    "sha256": "C4375FAE3CEBD407CD3E7CF294BC79445377CB7C17F4B59B1B67BCC43B39C567"
+  },
+  {
     "name": "_internal/mitmproxy/tools/web/index.html",
-    "sha256": "6D18F93CF850EE47010043248AA07645C5AFB8E43F0B2949DB490DD24054A540"
+    "sha256": "C46CB238CCB859B0D20572F17CBC64A9E1EFCEF6C3F10EE76595EB63D78BFC96"
   },
   {
     "name": "_internal/mitmproxy/tools/web/static/favicon.ico",
     "sha256": "93F546D6BEE5A1CE7D5FB5ADB4926C6E698BE6746C2A699342D22F62C3107568"
   },
   {
-    "name": "_internal/mitmproxy/tools/web/static/fontawesome-webfont-B-jkhYfk.woff2",
-    "sha256": "2ADEFCBC041E7D18FCF2D417879DC5A09997AA64D675B7A3C4B6CE33DA13F3FE"
+    "name": "_internal/mitmproxy/tools/web/static/index-D_DB3jeT.css",
+    "sha256": "B8A384E96CAB5A3817EA87224DDFE97EE6F8074188DAEB9137678B0B37C1A1D8"
   },
   {
-    "name": "_internal/mitmproxy/tools/web/static/fontawesome-webfont-CDK5bt4p.woff",
-    "sha256": "BA0C59DEB5450F5CB41B3F93609EE2D0D995415877DDFA223E8A8A7533474F07"
+    "name": "_internal/mitmproxy/tools/web/static/index-KZG-qbau.js",
+    "sha256": "F77904917B0D704D34F958457704B6850F105C2F3DBA0B674656C9B03EE62265"
   },
   {
-    "name": "_internal/mitmproxy/tools/web/static/fontawesome-webfont-CQDK8MU3.ttf",
-    "sha256": "AA58F33F239A0FB02F5C7A6C45C043D7A9AC9A093335806694ECD6D4EDC0D6A8"
-  },
-  {
-    "name": "_internal/mitmproxy/tools/web/static/fontawesome-webfont-D13rzr4g.svg",
-    "sha256": "AD6157926C1622BA4E1D03D478F1541368524BFC46F51E42FE0D945F7EF323E4"
-  },
-  {
-    "name": "_internal/mitmproxy/tools/web/static/fontawesome-webfont-G5YE5S7X.eot",
-    "sha256": "7BFCAB6DB99D5CFBF1705CA0536DDC78585432CC5FA41BBD7AD0F009033B2979"
-  },
-  {
-    "name": "_internal/mitmproxy/tools/web/static/index-Be7e-cwP.js",
-    "sha256": "BBC076CF60AD1CC705A1F7727475D6324CA0944ACD88E035252FEDFC8F806AED"
-  },
-  {
-    "name": "_internal/mitmproxy/tools/web/static/index-DhPPoJ7G.css",
-    "sha256": "AE37B2E4F0F4F44532965B0BE07007949B2830CB5F6B6A365E6ABF1B67297C14"
-  },
-  {
-    "name": "_internal/mitmproxy/tools/web/static/vendor-BS4xPthR.js",
-    "sha256": "26978DF63554C7192DE07BCD53FC1D0A8A4CCF3944541BCEF182E8409D9A422F"
-  },
-  {
-    "name": "_internal/mitmproxy/tools/web/static/vendor-Cg3S-P9H.css",
-    "sha256": "73E63A2626F82970D7D87B8480210973EEC52C24D9F4079415F031022DCEA735"
+    "name": "_internal/mitmproxy/tools/web/static/vendor-DXVK1cAY.js",
+    "sha256": "A0225514BD62B611E4C49DB5BD304C00F747093C4ACDD626D6D2C6A2A89E9D7A"
   },
   {
     "name": "_internal/mitmproxy/tools/web/templates/login.html",
@@ -637,11 +545,11 @@
   },
   {
     "name": "_internal/mitmproxy_rs/contentviews.pyi",
-    "sha256": "86C2C660FF8DB106ECADED2AAE15FD9201771F86347CE863FA50D56B98C354BA"
+    "sha256": "F57CD941684C16464CDA325FEA6CDA0E11D1C5F5E5D53B85578DFA67E043293A"
   },
   {
     "name": "_internal/mitmproxy_rs/dns.pyi",
-    "sha256": "7E3FE0E0465C5197D60DF0CAC2A602ACA239CA3036BDC7356228C8C1903EF94F"
+    "sha256": "A066FF63CCF81F98B9EE06B2840E6C3DAA0FA339A981361C6A79295AA3C404A9"
   },
   {
     "name": "_internal/mitmproxy_rs/local.pyi",
@@ -649,7 +557,7 @@
   },
   {
     "name": "_internal/mitmproxy_rs/mitmproxy_rs.pyd",
-    "sha256": "51F6982008FBC1AFDDDB39066E14A4A706898E7906E1210398DF84DB2B9A0A64"
+    "sha256": "6776FB6D580AA3250B7B349B1E5E42C9B78379BAE33A51B896EE1D58CB7C0A57"
   },
   {
     "name": "_internal/mitmproxy_rs/process_info.pyi",
@@ -688,12 +596,36 @@
     "sha256": "76E4A8D1E76DAE8DB6DA3829024108C02203C4E4B5A4301B5717564B05C7966D"
   },
   {
+    "name": "_internal/pyexpat.pyd",
+    "sha256": "2970CEF7642E14721B4791BF40720D25F5C9FB8DF4D78C725BD859391D6DEC51"
+  },
+  {
     "name": "_internal/pylsqpack/_binding.pyd",
-    "sha256": "2C65FD507EA001B3561F01E8BA340D9CB8D091CEE5940C0B2A573C87C14BBF4F"
+    "sha256": "A9D034DD151A03EE5E945C61F73F17AAE051E227257169FD1D0C1E891ED2E1B3"
+  },
+  {
+    "name": "_internal/python3.dll",
+    "sha256": "E394C32BB9E2F0D813F4ED5B858BA717E54E3E6547CD36A8D8AAEE66B9CA347F"
+  },
+  {
+    "name": "_internal/python315.dll",
+    "sha256": "9862572FD449F32A62C1EAEC2C6750A9C9FA512F4C9C2EA0E66776CF9212B7C2"
+  },
+  {
+    "name": "_internal/python3t.dll",
+    "sha256": "C4C1DB006228553E4B728B7856B74A007384E608C7B07E6AE8E0D8251D077E5B"
+  },
+  {
+    "name": "_internal/select.pyd",
+    "sha256": "D39E00967809D2D2CF8AEA78F6FD39923CFB4AD426CCD19BBFE7163020DAFFFE"
   },
   {
     "name": "_internal/service_identity-24.2.0.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+  },
+  {
+    "name": "_internal/service_identity-24.2.0.dist-info/licenses/LICENSE",
+    "sha256": "24BD0A9BA7D0EAE08A3A6E32A1B09F8E6871FA0325520A2FCB00E1539EAA602A"
   },
   {
     "name": "_internal/service_identity-24.2.0.dist-info/METADATA",
@@ -712,12 +644,12 @@
     "sha256": "D7215D7625CC9AF60AED0613AAD44DB57EBA589D0CCFC3D8122114A0E514C516"
   },
   {
-    "name": "_internal/service_identity-24.2.0.dist-info/licenses/LICENSE",
-    "sha256": "24BD0A9BA7D0EAE08A3A6E32A1B09F8E6871FA0325520A2FCB00E1539EAA602A"
-  },
-  {
     "name": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
+  },
+  {
+    "name": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+    "sha256": "458502E12D97BBF64438606A20044AA85EB05FB0A8A807BB35DBEC253FD1FC04"
   },
   {
     "name": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA",
@@ -740,55 +672,55 @@
     "sha256": "FF309DDCDD65EBD02BC724DBF2BCC4A0FF53A5B61792A44548D383E4EBB19D3B"
   },
   {
-    "name": "_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
-    "sha256": "458502E12D97BBF64438606A20044AA85EB05FB0A8A807BB35DBEC253FD1FC04"
-  },
-  {
     "name": "_internal/setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
     "sha256": "37FEDCFFBF73C4EB9F058F47677CB33203A436FF9390E4D38A8E01C9DAD28E0B"
   },
   {
     "name": "_internal/tornado/speedups.pyd",
-    "sha256": "3821348D314D1B0CEFA2AE2876CBD1E3AE72B34EA06AA28DE90BDCB1DA2B8D7F"
+    "sha256": "07E64DBCF4AF65BB0E70ABAE65CFF281243386A118CD2EC0597F8E3514E6BE51"
+  },
+  {
+    "name": "_internal/ucrtbase.dll",
+    "sha256": "2E5FB14B7BF8540278F3614A12F0226E56A7CC9E64B81CBD976C6FCF2F71CBFB"
+  },
+  {
+    "name": "_internal/unicodedata.pyd",
+    "sha256": "BA69F643918CC520331C6A13D489D642131BE23DD649D05E0CD1068FAE92E76D"
+  },
+  {
+    "name": "_internal/VCRUNTIME140.dll",
+    "sha256": "D1F4225DF2CD877DBF130D5668A021DCE3F94118455FF5EC952061C30AFC9CE7"
+  },
+  {
+    "name": "_internal/VCRUNTIME140_1.dll",
+    "sha256": "A7146C08F89FE5B04541AB507CDB59FF7B44534D4BA3C668A426C6450A03434E"
   },
   {
     "name": "_internal/wcwidth/py.typed",
     "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
   },
   {
-    "name": "_internal/werkzeug-3.1.5.dist-info/INSTALLER",
+    "name": "_internal/werkzeug-3.1.9.dist-info/INSTALLER",
     "sha256": "E6184CE10E266134FDCFA401E8F1A95005BCD4F18D16B62B757323E2833FE9A9"
   },
   {
-    "name": "_internal/werkzeug-3.1.5.dist-info/METADATA",
-    "sha256": "72ABB204BFA6479D98B0D5DB9EC931203290024DA4B5B4A09B2A32A9381EB05F"
-  },
-  {
-    "name": "_internal/werkzeug-3.1.5.dist-info/RECORD",
-    "sha256": "2B9F9D07275BBD4CF2E6E61C4C8A195A79C5CE0017006851EAFCDA2A73C2C517"
-  },
-  {
-    "name": "_internal/werkzeug-3.1.5.dist-info/REQUESTED",
-    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
-  },
-  {
-    "name": "_internal/werkzeug-3.1.5.dist-info/WHEEL",
-    "sha256": "1B68144734C4B66791F27ADD5D425F3620775585718A03D0F9B110BA3A4D88DB"
-  },
-  {
-    "name": "_internal/werkzeug-3.1.5.dist-info/licenses/LICENSE.txt",
+    "name": "_internal/werkzeug-3.1.9.dist-info/licenses/LICENSE.txt",
     "sha256": "3B49DCEE4105EB37BAC10FAF1BE260408FE85D252B8E9DF2E0979FC1E094437B"
   },
   {
-    "name": "_internal/zstandard/_cffi.cp314-win_amd64.pyd",
-    "sha256": "1F5C5162D3C85F7712B22C61FFD91201E293223A46E1D8C729AD4036CA1CD346"
+    "name": "_internal/werkzeug-3.1.9.dist-info/METADATA",
+    "sha256": "9F04352E946ECB0883FBF379994C1CACF6720A124ACDD7FD59029A889F4EEBBA"
   },
   {
-    "name": "_internal/zstandard/backend_c.cp314-win_amd64.pyd",
-    "sha256": "DA3BEAA10D453D8AF37F650D04E031F2D83004C05D77D540B46407F8BEDA2E4F"
+    "name": "_internal/werkzeug-3.1.9.dist-info/RECORD",
+    "sha256": "7C56758624297E31FA3FD2D422D98B0E63D5258521A3E41F99777A15E4BB486D"
   },
   {
-    "name": "_internal/_argon2_cffi_bindings/_ffi.pyd",
-    "sha256": "9385A442E1CE2F67375A72C07472EE56AF5CB03D436E4EF2E7B7E2ADE0FE93D3"
+    "name": "_internal/werkzeug-3.1.9.dist-info/REQUESTED",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "name": "_internal/werkzeug-3.1.9.dist-info/WHEEL",
+    "sha256": "96A37C8D7B7F425A05386731F644ADBD66EBCA17C45E8236176CFE614466DF9D"
   }
 ]

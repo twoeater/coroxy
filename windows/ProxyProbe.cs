@@ -288,7 +288,7 @@ namespace Coroxy.Probe {
             var apps=new AppClients();
             using(var viewer=body?new BodyRelay(full):null) {
                 if(viewer!=null) {
-                    step="본문 검사기를 시작하지 못했습니다. 기존 신뢰 CA, mitmdump 12.2.3과 "+(full?"body-full":"body")+" 폴더를 확인하세요.";
+                    step="본문 검사기를 시작하지 못했습니다. 기존 신뢰 CA, mitmdump 12.3.2과 "+(full?"body-full":"body")+" 폴더를 확인하세요.";
                     viewer.Start();
                 }
                 step="시험을 진행할 수 없습니다.";

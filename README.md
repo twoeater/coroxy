@@ -4,7 +4,7 @@
 
 왼쪽에서 전체 대화, 프로젝트 또는 채팅을 선택하면 오른쪽에 응답 기록과 합계가 표시됩니다. Codex 응답을 더블클릭하면 해당 턴에서 발생한 모델 호출과 문맥 압축을 따로 볼 수 있습니다.
 
-Coroxy 2.2.1의 빌드 대상은 Windows, macOS, Ubuntu입니다. 설치 패키지에는 [mitmproxy 12.2.3](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.2.3)의 `mitmdump`가 포함됩니다. 모니터링할 ChatGPT 앱이나 Codex CLI는 별도로 설치해야 합니다.
+Coroxy 2.2.2는 Windows, macOS, Ubuntu에서 사용할 수 있습니다. [릴리스](https://github.com/twoeater/coroxy/releases/tag/v2.2.2)에는 [mitmproxy 12.3.2](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.2)의 `mitmdump`가 포함됩니다. Intel Mac용 패키지에는 마지막 공식 Intel 빌드인 [12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1)이 포함됩니다. 모니터링할 ChatGPT 앱이나 Codex CLI는 별도로 설치해야 합니다.
 
 ## 확인할 수 있는 정보
 
@@ -27,13 +27,13 @@ Coroxy 2.2.1의 빌드 대상은 Windows, macOS, Ubuntu입니다. 설치 패키�
 
 ## 설치 및 연결
 
-소스에서 설치 파일을 만들려면 [빌드 및 테스트](#빌드-및-테스트)를 참고하세요. 아래 파일명은 2.2.1 기준입니다.
+소스에서 설치 파일을 만들려면 [빌드 및 테스트](#빌드-및-테스트)를 참고하세요. 아래 파일명은 2.2.2 기준입니다.
 
 | 환경 | 설치 파일 | 설치 방법 |
 | --- | --- | --- |
-| Windows 11 x64 | `Coroxy-Setup-2.2.1-x64.exe` | 일반 사용자로 실행하고 **설치 시작**을 선택합니다. |
-| macOS 14 이상 | `Coroxy-2.2.1-macOS-AppleSilicon.zip` 또는 `Coroxy-2.2.1-macOS-Intel.zip` | 칩에 맞는 ZIP을 풀고 `Coroxy.app`을 응용 프로그램 폴더에 옮깁니다. 로컬 서명 빌드로 Apple 공증은 받지 않았습니다. |
-| Ubuntu Desktop | `coroxy_2.2.1-1_amd64.deb` 또는 `coroxy_2.2.1-1_arm64.deb` | `dpkg --print-architecture`로 아키텍처를 확인합니다. amd64에서는 `sudo apt install ./coroxy_2.2.1-1_amd64.deb`를 실행합니다. |
+| Windows 11 x64 | `Coroxy-Setup-2.2.2-x64.exe` | 일반 사용자로 실행하고 **설치 시작**을 선택합니다. |
+| macOS 14 이상 | `Coroxy-2.2.2-macOS-AppleSilicon.zip` 또는 `Coroxy-2.2.2-macOS-Intel.zip` | 칩에 맞는 ZIP을 풀고 `Coroxy.app`을 응용 프로그램 폴더에 옮깁니다. 로컬 서명 빌드로 Apple 공증은 받지 않았습니다. |
+| Ubuntu Desktop | `coroxy_2.2.2-1_amd64.deb` 또는 `coroxy_2.2.2-1_arm64.deb` | `dpkg --print-architecture`로 아키텍처를 확인합니다. amd64에서는 `sudo apt install ./coroxy_2.2.2-1_amd64.deb`를 실행합니다. |
 
 Windows x64와 WSL의 Ubuntu amd64에서 실행을 확인했습니다. macOS 두 빌드와 Ubuntu arm64는 패키지 무결성과 대상 아키텍처를 확인했으며, 실제 기기에서의 실행은 검증하지 않았습니다.
 
@@ -72,6 +72,14 @@ coroxy --codex
 
 짧은 메시지를 보낸 뒤 **연결 관리**에서 최근 Codex 호출 또는 일반 대화 시각이 갱신되는지 확인하세요. 과거 로컬 기록은 프록시 연결 전에도 표시될 수 있습니다. 연결을 해제하려면 프록시 설정을 복원하고 앱을 완전히 종료한 뒤 평소 실행 경로로 다시 여세요.
 
+## 창을 닫거나 트레이로 보내기
+
+최소화 또는 닫기 버튼을 누르면 매번 동작을 선택할 수 있습니다. **취소**나 Esc로 원래 창에 돌아갑니다.
+
+- **트레이로 보내기**를 선택하면 창이 숨겨집니다. macOS에서는 **메뉴 막대로 보내기**를 선택합니다. Coroxy 아이콘의 **창 열기**로 복원하거나 **모니터 종료**로 닫을 수 있습니다. Windows에서는 바로가기를 다시 실행해도 창이 열립니다.
+- **일반 최소화**를 선택하면 작업 표시줄에 남습니다. macOS는 Dock으로 최소화합니다. Ubuntu에서 트레이를 지원하지 않는 데스크톱을 사용하면 트레이 옵션이 비활성화됩니다.
+- 닫기에서 **모니터 종료**를 선택해도 실행 중인 수집기는 DB에 계속 기록합니다. 다음에 모니터를 열면 닫아 둔 동안의 기록도 보입니다. 개발용 `--probe` 창은 종료 시 메모리 집계가 끝나며 원본 로그는 유지됩니다.
+
 ## 데이터와 보관 기간
 
 설치형 수집기는 중계 중인 데이터를 메모리에서 처리합니다. 통계 DB에는 대화 이름, 제공된 요약, 가명 처리한 연결 키와 사용량·상태를 저장합니다. 대화 본문, 도구 인자, 인증 헤더와 원본 응답 ID는 통계 DB에 저장하지 않습니다.
@@ -92,12 +100,13 @@ coroxy --codex
 
 ### Windows x64
 
-.NET Framework 4.8의 C# 컴파일러와 PowerShell을 사용합니다. mitmproxy 12.2.3 Windows x64 배포본의 `bin` 폴더가 필요합니다. 기본 경로는 `%ProgramFiles%\mitmproxy\bin`이며 `-MitmBin`으로 바꿀 수 있습니다. 빌드는 [런타임 파일 목록](runtime-files.json)의 SHA-256과 대조합니다.
+.NET Framework 4.8의 C# 컴파일러와 PowerShell을 사용합니다. mitmproxy 12.3.2 Windows x64 배포본의 `bin` 폴더가 필요합니다. 기본 경로는 `%ProgramFiles%\mitmproxy\bin`이며 `-MitmBin`으로 바꿀 수 있습니다. 빌드는 [런타임 파일 목록](runtime-files.json)의 SHA-256과 대조합니다.
 
 ```powershell
 .\build.ps1 -Package
 .\test\collector.ps1
 .\test\settings.ps1
+.\test\tray.ps1
 ```
 
 결과물은 `release\`에 생성됩니다. 추가 회귀 테스트는 Python 3과 Node.js 24 이상을 사용합니다. 로컬 실측 자료가 필요한 테스트는 해당 파일이 없으면 건너뜁니다.
@@ -121,4 +130,4 @@ sha256sum --check SHA256SUMS
 
 Coroxy 자체 코드에는 [BSD Zero Clause License (0BSD)](LICENSE)를 적용합니다. 상업적 이용, 복사, 수정, 재배포가 자유롭습니다. [0BSD 조건](https://choosealicense.com/licenses/0bsd/)에 따라 Coroxy 코드에는 저작자 표시나 라이선스 사본 유지 의무가 없습니다. 소프트웨어는 보증 없이 제공됩니다.
 
-설치 패키지에는 **mitmproxy 12.2.3**이 포함됩니다. mitmproxy의 [MIT 라이선스](https://github.com/mitmproxy/mitmproxy/blob/v12.2.3/LICENSE)에 따라 해당 구성 요소를 재배포할 때는 원 저작권 표시와 허가문을 유지해야 합니다. 원문은 패키지의 `notices/mitmproxy.txt`와 [제3자 고지](THIRD_PARTY_NOTICES.md)에서 확인할 수 있습니다. 다른 구성 요소에도 각자의 라이선스가 적용됩니다.
+설치 패키지에는 **mitmproxy 12.3.2**(Intel Mac은 **12.3.1**)가 포함됩니다. mitmproxy의 [MIT 라이선스](https://github.com/mitmproxy/mitmproxy/blob/v12.3.2/LICENSE)에 따라 해당 구성 요소를 재배포할 때는 원 저작권 표시와 허가문을 유지해야 합니다. 원문은 패키지의 `notices/mitmproxy.txt`와 [제3자 고지](THIRD_PARTY_NOTICES.md)에서 확인할 수 있습니다. 다른 구성 요소에도 각자의 라이선스가 적용됩니다.

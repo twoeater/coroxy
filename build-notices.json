@@ -1,27 +1,27 @@
 [
   {
     "path": "notices/mitmproxy.txt",
-    "upstream": "mitmproxy/mitmproxy/v12.2.3/LICENSE",
+    "upstream": "mitmproxy/mitmproxy/v12.3.2/LICENSE",
     "sha256": "cc4ab04ed7180af6c0ede7147f9ec2aa05212c088d7b3c8e38bbffe91c9c8f82"
   },
   {
     "path": "notices/mitmproxy-rs.txt",
-    "upstream": "mitmproxy/mitmproxy_rs/v0.12.0/LICENSE",
+    "upstream": "mitmproxy/mitmproxy_rs/v0.12.16/LICENSE",
     "sha256": "fb21d4527ce8b8bb01ece568a4b446cb3b547ae61e24764adb2be9a3d18bb5c7"
   },
   {
     "path": "notices/Python.txt",
-    "upstream": "python/cpython/v3.14.4/LICENSE",
+    "upstream": "python/cpython/v3.15.2/LICENSE",
     "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
   },
   {
     "path": "notices/OpenSSL.txt",
-    "upstream": "openssl/openssl/openssl-3.5.5/LICENSE.txt",
+    "upstream": "openssl/openssl/openssl-4.0.3/LICENSE.txt",
     "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
   },
   {
     "path": "notices/PyInstaller.txt",
-    "upstream": "pyinstaller/pyinstaller/01592ac56e7aff295ab27cedc6194b5c1a651f26/COPYING.txt",
+    "upstream": "pyinstaller/pyinstaller/v6.22.3/COPYING.txt",
     "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
   },
   {

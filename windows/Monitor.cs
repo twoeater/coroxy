@@ -64,7 +64,7 @@ namespace Coroxy {
               }
               return 8;
             }
-            viewer.Run(dashboard.w);
+            using(new MonitorTray(dashboard.w,true))viewer.Run(dashboard.w);
           }
           return 0;
         }
@@ -83,7 +83,7 @@ namespace Coroxy {
             return ui.loaded&&ui.Grid.Items.Count>0?0:8;
           }
           if(!ui.Online())Start(Path.Combine(home,"Coroxy.Host.exe"),"--user");
-          app.Run(ui.w);
+          using(new MonitorTray(ui.w,false))app.Run(ui.w);
         }
         return 0;
       }catch(Exception e){
@@ -95,6 +95,7 @@ namespace Coroxy {
     [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h,int n);
     [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
     static void BringForward(){
+      if(MonitorTray.Wake())return;
       foreach(var p in Process.GetProcessesByName("Coroxy")){
         if(p.MainWindowHandle==IntPtr.Zero)continue;
         ShowWindow(p.MainWindowHandle,9);SetForegroundWindow(p.MainWindowHandle);break;
@@ -143,6 +144,10 @@ namespace Coroxy {
       Grid.SelectionChanged+=(o,e)=>{if(!changing&&Grid.SelectedItem!=null){follow=false;B("Follow").Content="선택 고정";Details();}};
       Grid.MouseDoubleClick+=(o,e)=>Drill();
       Tick();clock.Interval=TimeSpan.FromMilliseconds(1050);clock.Tick+=(o,e)=>Tick();if(!demo)clock.Start();
+      if(!demo)w.IsVisibleChanged+=delegate{
+        if(!w.IsVisible)clock.Stop();
+        else if(!clock.IsEnabled){Tick();clock.Start();}
+      };
       w.Closed+=(o,e)=>clock.Stop();
     }
     void Months(){
@@ -343,7 +348,7 @@ namespace Coroxy {
         SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,Width=480,Background=Color("#F3F6FA"),FontFamily=w.FontFamily};
       var stack=new StackPanel{Margin=new Thickness(22)};
       stack.Children.Add(new TextBlock{Text=T("Status").Text,FontSize=18,FontWeight=FontWeights.Bold});
-      string message="Coroxy "+H("version","—")+"    ·    "+H("runtime","—")+" 수집기    ·    내장 mitmproxy 12.2.3\n"+
+      string message="Coroxy "+H("version","—")+"    ·    "+H("runtime","—")+" 수집기    ·    내장 mitmproxy 12.3.2\n"+
         "HTTP 프록시    http://127.0.0.1:18765    ·    "+H("regular","—")+
         "\n최근 Codex 호출    "+Entry.At(Entry.L(H("callLast")))+"\n최근 일반 대화    "+Entry.At(Entry.L(H("chatLast")))+
         "\n사용량 파일 "+H("files","—")+"개   ·   진단 누락 "+H("gap","0")+"건   ·   TLS 오류 "+(Entry.L(H("tlsClientError"))+Entry.L(H("tlsServerError")))+"건"+

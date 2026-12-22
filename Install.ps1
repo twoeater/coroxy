@@ -128,7 +128,14 @@ foreach($file in $files){
 Assert-CoroxyIdle
 $windows=@(Get-Process -Name Coroxy -ErrorAction SilentlyContinue|Where-Object {$_.Path -eq (Join-Path $target 'Coroxy.exe')})
 foreach($ui in $windows){
-    if(!$ui.CloseMainWindow() -or !$ui.WaitForExit(5000)){throw 'Close the Coroxy dashboard before updating.'}
+    # A tray window has no MainWindowHandle. Only signal the installed UI selected above.
+    $signal=$null
+    if([Threading.EventWaitHandle]::TryOpenExisting(('Local\Coroxy.Monitor.Update.'+$ui.Id),[ref]$signal)){
+        try{[void]$signal.Set()}finally{$signal.Dispose()}
+    }elseif(!$ui.HasExited){
+        [void]$ui.CloseMainWindow()
+    }
+    if(!$ui.WaitForExit(5000)){throw 'Close the Coroxy dashboard before updating.'}
 }
 # Move only direct children of the validated per-user install directory.
 function Switch-CoroxyFolder([string]$From,[string]$To){
@@ -177,4 +184,4 @@ if($Service){
     try{& (Join-Path $target 'Register-Service.ps1')}
     catch{Write-Output 'COROXY_SERVICE_PENDING';exit 12}
 }
-Write-Output 'Coroxy 2.2.1 installation ready.'
+Write-Output 'Coroxy 2.2.2 installation ready.'

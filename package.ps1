@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
 $root=Join-Path $PSScriptRoot 'release\Coroxy'
 $archive=Join-Path $PSScriptRoot 'release\Coroxy.zip'
-$out=Join-Path $PSScriptRoot 'release\Coroxy-Setup-2.2.1-x64.exe'
+$out=Join-Path $PSScriptRoot 'release\Coroxy-Setup-2.2.2-x64.exe'
 $entries=Get-Content -LiteralPath (Join-Path $root 'runtime-files.json') -Raw |ConvertFrom-Json
 $names=@('Coroxy.exe','Coroxy.Host.exe','Install.ps1','Manage.ps1','Register-Service.ps1','Remove-Service.ps1','runtime-files.json',
     'monitor/verify.ps1','monitor/relay.py','monitor/access.py','probe/forward_owner.py','probe/forward_events.py')

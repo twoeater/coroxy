@@ -12,7 +12,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Microsoft.Win32;
 [assembly:AssemblyTitle("Coroxy 설치")]
-[assembly:AssemblyVersion("2.2.1.0")]
+[assembly:AssemblyVersion("2.2.2.0")]
 namespace Coroxy {
   sealed class Setup {
     static readonly string ps=Path.Combine(Environment.SystemDirectory,"WindowsPowerShell","v1.0","powershell.exe");
@@ -87,7 +87,7 @@ namespace Coroxy {
           var errors=p.StandardError.ReadToEndAsync();
           var output=p.StandardOutput.ReadToEndAsync();
           p.WaitForExit();
-          if(p.ExitCode==0&&output.Result.Contains(verify?"Verified offline package.":"Coroxy 2.2.1 installation ready."))return 0;
+          if(p.ExitCode==0&&output.Result.Contains(verify?"Verified offline package.":"Coroxy 2.2.2 installation ready."))return 0;
           if(p.ExitCode==12||output.Result.Contains("COROXY_SERVICE_PENDING"))return 12;
           string error=errors.Result;
           if(error.Contains("COROXY_BUSY"))return 8;
@@ -144,7 +144,7 @@ namespace Coroxy {
         SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,Background=Brushes.White,FontFamily=new FontFamily("Malgun Gothic")};
       var content=new StackPanel();w.Content=content;
       var top=new StackPanel{Background=Color("#122439")};
-      var brand=Label("COROXY    /    2.2.1",14,"#69E1C4",0);brand.FontWeight=FontWeights.Bold;brand.Margin=new Thickness(26,22,0,5);
+      var brand=Label("COROXY    /    2.2.2",14,"#69E1C4",0);brand.FontWeight=FontWeights.Bold;brand.Margin=new Thickness(26,22,0,5);
       var title=Label("응답 모니터 설치",24,"#FFFFFF",0);title.FontWeight=FontWeights.Bold;title.Margin=new Thickness(25,0,0,22);
       top.Children.Add(brand);top.Children.Add(title);content.Children.Add(top);
       var panel=new StackPanel{Margin=new Thickness(26,20,26,22)};content.Children.Add(panel);
@@ -161,7 +161,7 @@ namespace Coroxy {
       if(repair){
         title.Text="서비스 업데이트 마무리";
         button.Content="서비스 업데이트";
-        status.Text="Coroxy 2.2.1이 설치되어 있습니다. 실행 중인 수집기는 그대로 유지됩니다.";
+        status.Text="Coroxy 2.2.2이 설치되어 있습니다. 실행 중인 수집기는 그대로 유지됩니다.";
       }
       panel.Children.Add(button);
       bool busy=false,done=false;
