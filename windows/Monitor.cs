@@ -158,8 +158,19 @@ namespace Coroxy {
       T("Retention").Text="보관   "+day.AddMonths(-3).ToString("yyyy.MM")+"  –  "+day.ToString("yyyy.MM");
       changing=false;
     }
+    TrendWindow chart;
+    int chartPeriod;
+    void OpenTrend(int index){
+      var query=new TrendQuery(index,T("Head").Text,active,C("Source").SelectedIndex>0?C("Source").SelectedItem as string:null,
+        El<TextBox>("Search").Text.Trim(),turn,C("Period").SelectedIndex,
+        C("EffortFilter").SelectedIndex>0?C("EffortFilter").SelectedItem as string:null,
+        C("TierFilter").SelectedIndex>0?C("TierFilter").SelectedItem as string:null,ByMode);
+      chart=new TrendWindow(w,query,chartPeriod,rows);
+      try{chart.ShowDialog();}
+      finally{chartPeriod=chart.Period;chart=null;}
+    }
     void Card(string name){
-      var border=new Border{Style=(Style)w.Resources["Panel"],Padding=new Thickness(13,12,9,12),Margin=new Thickness(4,0,4,0)};
+      int index=values.Count;
       var stack=new StackPanel();
       stack.Children.Add(new TextBlock{Text=name,Style=(Style)w.Resources["Hint"],FontWeight=FontWeights.SemiBold});
       var n=new TextBlock{FontSize=24,FontFamily=new FontFamily("Segoe UI"),FontWeight=FontWeights.SemiBold,
@@ -168,7 +179,7 @@ namespace Coroxy {
       stack.Children.Add(box);values.Add(n);
       var legend=new TextBlock{Style=(Style)w.Resources["Hint"],FontSize=11};
       stack.Children.Add(legend);legends.Add(legend);
-      border.Child=stack;El<UniformGrid>("Cards").Children.Add(border);
+      El<UniformGrid>("Cards").Children.Add(TrendWindow.Card(w,stack,name,()=>OpenTrend(index)));
     }
     void Value(int i,string n,string label){values[i].Text=n;legends[i].Text=label;legends[i].ToolTip=label;}
     void Column(string head,string key,double px,double star=0,bool right=false){
@@ -221,6 +232,7 @@ namespace Coroxy {
         T("Status").Foreground=Color(up?"#69E1C4":"#F7C578");
         T("Stamp").Text="통계 로그 "+H("journals","0")+"개   ·   마지막 관측 "+Entry.At(Entry.L(H("callLast")));
       }
+      if(chart!=null)chart.UpdateRows(rows);
       if(update)Refresh();
       else if(rows.Any(x=>x.State=="live")){Grid.Items.Refresh();Details();}
     }
@@ -297,8 +309,7 @@ namespace Coroxy {
         long min=new DateTimeOffset(from).ToUnixTimeMilliseconds(),max=new DateTimeOffset(until).ToUnixTimeMilliseconds();
         var source=C("Source").SelectedIndex==0?"":C("Source").SelectedItem as string;
         string search=El<TextBox>("Search").Text.Trim();
-        var slice=rows.Where(x=>x.Order>=min&&x.Order<max&&(source==""||x.App==source)&&
-          (search==""||(x.Label+" "+x.Project).IndexOf(search,StringComparison.CurrentCultureIgnoreCase)>=0)).ToList();
+        var slice=Overview.Slice(rows,min,max,source,search);
         Sidebar(slice,search!="");
         if(!heads.ContainsKey(active))active="";
         T("Head").Text=active==""?"전체 대화":heads[active];T("Head").ToolTip=T("Head").Text;

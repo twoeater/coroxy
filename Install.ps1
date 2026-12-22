@@ -184,4 +184,4 @@ if($Service){
     try{& (Join-Path $target 'Register-Service.ps1')}
     catch{Write-Output 'COROXY_SERVICE_PENDING';exit 12}
 }
-Write-Output 'Coroxy 2.2.2 installation ready.'
+Write-Output 'Coroxy 2.2.3 installation ready.'

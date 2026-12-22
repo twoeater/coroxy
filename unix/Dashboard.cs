@@ -92,7 +92,8 @@ sealed partial class Dashboard:Window {
             stack.Children.Add(Text(names[i],12,Muted,true));totals[i]=Text("—",23,i==4?Teal:Ink,true);
             stack.Children.Add(new Viewbox{Height=35,HorizontalAlignment=HorizontalAlignment.Left,StretchDirection=StretchDirection.DownOnly,Child=totals[i]});
             legends[i]=Text("",11,Muted);stack.Children.Add(legends[i]);
-            var card=Panel(stack,12);card.Margin=new Thickness(4,0);Put(cards,card,i);
+            int index=i;
+            Put(cards,TrendWindow.Card(this,stack,names[i],()=>OpenTrend(index)),i);
         }
         Put(main,cards,0,1);
         Put(main,new Border{Child=compression,VerticalAlignment=VerticalAlignment.Bottom,Background=Paint("#E1F3EE"),
@@ -151,6 +152,16 @@ sealed partial class Dashboard:Window {
         if(list.SelectedItem is not Entry e||e.Call||e.Children==0)return;
         updating=true;state.SelectedIndex=0;updating=false;turn=e.Id;byCall=true;byCompact=e.Ordinary.Count==0;hold=false;Render();
     }
+    TrendWindow chart;
+    int chartPeriod;
+    async void OpenTrend(int index){
+        var query=new TrendQuery(index,head.Text,active,source.SelectedIndex>0?source.SelectedItem as string:null,
+            search.Text?.Trim()??"",turn,period.SelectedIndex,effort.SelectedIndex>0?effort.SelectedItem as string:null,
+            speed.SelectedIndex>0?speed.SelectedItem as string:null,Modes);
+        chart=new TrendWindow(this,query,chartPeriod,rows);
+        try{await chart.ShowDialog(this);}
+        finally{chartPeriod=chart.Period;chart=null;}
+    }
     void Tick(){
         try{
             using var db=new Store(path);health=db.Health();
@@ -158,6 +169,7 @@ sealed partial class Dashboard:Window {
                 rows=db.All();day=DateTime.Today;revision=Health("revision");Render();
             }
         }catch{if(rows.Count==0)Render();}
+        chart?.UpdateRows(rows);
         bool up=Math.Abs(Entry.Now-Entry.L(Health("beat")))<15000;
         live.Text=demo?"●   모의 데이터":!up?"●   수집기 연결 대기":Health("mode")=="user"?"●   사용자 수집기 실행 중":"●   "+Health("mode")+" 실행 중";
         stamp.Text=demo?"화면 검증용 표본":up?"갱신  "+Entry.Local(Entry.L(Health("beat"))).ToString("HH:mm:ss")+"  ·  "+
@@ -213,8 +225,8 @@ sealed partial class Dashboard:Window {
             var month=new DateTime(now.Year,now.Month,1);
             var from=m==1?now:month.AddMonths(m<=0?-3:2-m);var to=m<3?now.AddDays(1):from.AddMonths(1);
             var term=search.Text?.Trim()??"";
-            var slice=rows.Where(e=>Entry.Local(e.Order)>=from&&Entry.Local(e.Order)<to&&
-              (source.SelectedIndex<1||e.App==(string)source.SelectedItem)&&(term==""||(e.Label+" "+e.Project).Contains(term,StringComparison.CurrentCultureIgnoreCase))).ToList();
+            var slice=Overview.Slice(rows,new DateTimeOffset(from).ToUnixTimeMilliseconds(),
+                new DateTimeOffset(to).ToUnixTimeMilliseconds(),source.SelectedIndex>0?source.SelectedItem as string:null,term);
             Sidebar(slice);
             var ctx=Modes(slice.Where(e=>active==""||active==e.Group||active==e.Chat).ToList());
             void Card(int i,string value,string legend){totals[i].Text=value;legends[i].Text=legend;ToolTip.SetTip(legends[i],legend);}
@@ -253,7 +265,7 @@ sealed partial class Dashboard:Window {
         var stack=new StackPanel{Margin=new Thickness(22),Spacing=9};w.Content=stack;
         var header=Text("",17,Ink,true);var info=Text("",12,Muted);var msg=Text("",13,Teal,true);msg.TextWrapping=TextWrapping.Wrap;
         void Update(){
-            header.Text="Coroxy 2.2.2   ·   "+(Platform.Ready()?"프록시 준비됨":"프록시 연결 대기");
+            header.Text="Coroxy 2.2.3   ·   "+(Platform.Ready()?"프록시 준비됨":"프록시 연결 대기");
             info.Text="자동 실행 "+(Platform.Enabled?"켜짐":"꺼짐")+"    ·    "+Platform.Forward+"    ·    "+Health("mode","—")+
                 "\n최근 Codex "+Entry.At(Entry.L(Health("callLast")))+"    ·    일반 채팅 "+Entry.At(Entry.L(Health("chatLast")));
             if(Entry.Quota(health)!="")info.Text+="\n"+Entry.Quota(health);

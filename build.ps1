@@ -9,7 +9,7 @@ try{
  [void](New-Item -Path $out -ItemType Directory -Force)
  $options=@('/nologo','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/nowarn:0618')
  $libs=@('WindowsBase','PresentationCore','PresentationFramework') | ForEach-Object {"/r:$fw\WPF\$_.dll"}
- & $csc @options @libs "/r:$fw\System.Xaml.dll" '/r:System.Web.Extensions.dll' '/r:System.Drawing.dll' '/r:System.Windows.Forms.dll' '/resource:windows\Main.xaml,Main.xaml' "/out:$out\Coroxy.exe" 'windows\Monitor.cs' 'windows\Tray.cs' 'windows\TrayPrompt.cs' 'windows\Data.cs' 'windows\ProbeReview.cs' 'windows\Sql.cs' 'windows\Stats.cs' 'windows\History.cs' 'windows\Collect.cs'
+ & $csc @options @libs "/r:$fw\System.Xaml.dll" '/r:System.Web.Extensions.dll' '/r:System.Drawing.dll' '/r:System.Windows.Forms.dll' '/resource:windows\Main.xaml,Main.xaml' "/out:$out\Coroxy.exe" 'windows\Monitor.cs' 'windows\Tray.cs' 'windows\TrayPrompt.cs' 'windows\Trend.cs' 'windows\TrendWindow.cs' 'windows\Data.cs' 'windows\ProbeReview.cs' 'windows\Sql.cs' 'windows\Stats.cs' 'windows\History.cs' 'windows\Collect.cs'
  if ($LASTEXITCODE) {throw 'WPF build failed'}
  & $csc @options "/r:$fw\System.ServiceProcess.dll" '/r:System.Web.Extensions.dll' "/out:$out\Coroxy.Host.exe" 'windows\Host.cs' 'windows\Agent.cs' 'windows\Relay.cs' 'windows\Collect.cs' 'windows\Sql.cs' 'windows\Stats.cs' 'windows\History.cs'
  if ($LASTEXITCODE) {throw 'Service build failed'}

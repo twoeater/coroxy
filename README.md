@@ -4,7 +4,7 @@
 
 왼쪽에서 전체 대화, 프로젝트 또는 채팅을 선택하면 오른쪽에 응답 기록과 합계가 표시됩니다. Codex 응답을 더블클릭하면 해당 턴에서 발생한 모델 호출과 문맥 압축을 따로 볼 수 있습니다.
 
-Coroxy 2.2.2는 Windows, macOS, Ubuntu에서 사용할 수 있습니다. [릴리스](https://github.com/twoeater/coroxy/releases/tag/v2.2.2)에는 [mitmproxy 12.3.2](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.2)의 `mitmdump`가 포함됩니다. Intel Mac용 패키지에는 마지막 공식 Intel 빌드인 [12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1)이 포함됩니다. 모니터링할 ChatGPT 앱이나 Codex CLI는 별도로 설치해야 합니다.
+Coroxy는 Windows, macOS, Ubuntu에서 사용할 수 있습니다. [배포 패키지](https://github.com/twoeater/coroxy/releases/latest)에는 [mitmproxy 12.3.2](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.2)의 `mitmdump`가 포함됩니다. Intel Mac용 패키지에는 마지막 공식 Intel 빌드인 [12.3.1](https://github.com/mitmproxy/mitmproxy/releases/tag/v12.3.1)이 포함됩니다. 모니터링할 ChatGPT 앱이나 Codex CLI는 별도로 설치해야 합니다.
 
 ## 확인할 수 있는 정보
 
@@ -19,6 +19,23 @@ Coroxy 2.2.2는 Windows, macOS, Ubuntu에서 사용할 수 있습니다. [릴리
 
 일반 ChatGPT는 앱에 전달된 메시지와 스트리밍 이벤트를 기준으로 표시합니다. 서버가 공개하지 않은 내부 호출, 실제 라우팅 경로, 토큰 수는 확인할 수 없습니다. 앱 버전이나 인증서 정책에 따라 일부 요청이 관측되지 않을 수 있습니다.
 
+### 카드별 그래프
+
+상단의 **응답 턴**, **일반 호출**, **일반 출력 토큰**, **일반 엔진 TPS**, **일반 환산 · USD** 카드를 클릭해 그래프를 엽니다. 그래프 위에 마우스를 올리거나 ← → 키를 누르면 해당 구간의 시각과 값이 표시됩니다. Esc로 닫을 수 있습니다.
+
+| 조회 기간 | 구간 크기 |
+| --- | --- |
+| 1시간 | 1분 |
+| 6시간 | 5분 |
+| 12시간 | 10분 |
+| 1일 | 15분 |
+| 1주 | 2시간 |
+| 1개월 · 3개월 | 1일 |
+
+그래프는 선택한 프로젝트·채팅·턴, 검색어, 제품, 추론 강도와 속도 등급을 유지합니다. 그래프에서 고른 기간은 본 화면의 조회 기간과 별도로 적용됩니다. 현재 시각을 기준으로 거슬러 올라가며, 과거 월을 선택했다면 그 달의 마지막 시각을 기준으로 합니다. 1개월과 3개월은 달력 기준입니다.
+
+건수·토큰·비용은 구간별 합계입니다. 엔진 TPS는 해당 구간에서 측정된 출력 토큰 합계를 엔진 처리 시간 합계로 나눈 값입니다. 측정값이 없는 구간은 비워 둡니다. 시작 시각이 없으면 종료 시각을 사용합니다. 일반 호출 지표에서는 문맥 압축을 제외합니다.
+
 ### 숫자와 상태 읽기
 
 - **`—`** 표시는 측정할 수 없는 값입니다. 엔진 처리 시간이 없으면 TPS를 비워 둡니다. 합산 TPS는 측정된 호출의 출력 토큰 합을 같은 호출의 엔진 시간 합으로 나눈 값입니다.
@@ -27,13 +44,13 @@ Coroxy 2.2.2는 Windows, macOS, Ubuntu에서 사용할 수 있습니다. [릴리
 
 ## 설치 및 연결
 
-소스에서 설치 파일을 만들려면 [빌드 및 테스트](#빌드-및-테스트)를 참고하세요. 아래 파일명은 2.2.2 기준입니다.
+소스에서 설치 파일을 만들려면 [빌드 및 테스트](#빌드-및-테스트)를 참고하세요. 아래 파일명은 2.2.3 기준입니다.
 
 | 환경 | 설치 파일 | 설치 방법 |
 | --- | --- | --- |
-| Windows 11 x64 | `Coroxy-Setup-2.2.2-x64.exe` | 일반 사용자로 실행하고 **설치 시작**을 선택합니다. |
-| macOS 14 이상 | `Coroxy-2.2.2-macOS-AppleSilicon.zip` 또는 `Coroxy-2.2.2-macOS-Intel.zip` | 칩에 맞는 ZIP을 풀고 `Coroxy.app`을 응용 프로그램 폴더에 옮깁니다. 로컬 서명 빌드로 Apple 공증은 받지 않았습니다. |
-| Ubuntu Desktop | `coroxy_2.2.2-1_amd64.deb` 또는 `coroxy_2.2.2-1_arm64.deb` | `dpkg --print-architecture`로 아키텍처를 확인합니다. amd64에서는 `sudo apt install ./coroxy_2.2.2-1_amd64.deb`를 실행합니다. |
+| Windows 11 x64 | `Coroxy-Setup-2.2.3-x64.exe` | 일반 사용자로 실행하고 **설치 시작**을 선택합니다. |
+| macOS 14 이상 | `Coroxy-2.2.3-macOS-AppleSilicon.zip` 또는 `Coroxy-2.2.3-macOS-Intel.zip` | 칩에 맞는 ZIP을 풀고 `Coroxy.app`을 응용 프로그램 폴더에 옮깁니다. 로컬 서명 빌드로 Apple 공증은 받지 않았습니다. |
+| Ubuntu Desktop | `coroxy_2.2.3-1_amd64.deb` 또는 `coroxy_2.2.3-1_arm64.deb` | `dpkg --print-architecture`로 아키텍처를 확인합니다. amd64에서는 `sudo apt install ./coroxy_2.2.3-1_amd64.deb`를 실행합니다. |
 
 Windows x64와 WSL의 Ubuntu amd64에서 실행을 확인했습니다. macOS 두 빌드와 Ubuntu arm64는 패키지 무결성과 대상 아키텍처를 확인했으며, 실제 기기에서의 실행은 검증하지 않았습니다.
 
@@ -107,6 +124,7 @@ coroxy --codex
 .\test\collector.ps1
 .\test\settings.ps1
 .\test\tray.ps1
+.\test\trend.ps1 -Preview
 ```
 
 결과물은 `release\`에 생성됩니다. 추가 회귀 테스트는 Python 3과 Node.js 24 이상을 사용합니다. 로컬 실측 자료가 필요한 테스트는 해당 파일이 없으면 건너뜁니다.

@@ -65,12 +65,12 @@ namespace Coroxy {
   // Each total is built from call rows only. The numerator and denominator
   // of throughput must always refer to exactly the same set of responses.
   sealed class CallTotals {
-    public readonly int Count,Timed,Measured,Unpriced,Live,WithInput,WithOutput;
+    public readonly int Count,Timed,Measured,Unpriced,Live,WithInput,WithOutput,Observed;
     public readonly long? Input,Output,EngineUs,ElapsedMs;
     public readonly double? Speed,Money,Predicted;
     public CallTotals(IEnumerable<Entry> calls){
       var all=calls.Where(x=>x.Call).ToList();
-      Count=all.Count;Live=all.Count(x=>x.State=="live");
+      Count=all.Count;Live=all.Count(x=>x.State=="live");Observed=all.Count(x=>x.Wire);
       var safe=all.Where(x=>!x.Conflict).ToList();
       WithInput=safe.Count(x=>x.Input.HasValue);WithOutput=safe.Count(x=>x.Output.HasValue);
       Input=Entry.Sum(safe.Select(x=>x.Input));Output=Entry.Sum(safe.Select(x=>x.Output));
@@ -93,16 +93,35 @@ namespace Coroxy {
   static class Overview {
     public static readonly string[] Captions={"응답 턴","일반 호출","일반 출력 토큰","일반 엔진 TPS","일반 환산 · USD"};
     public const string Note="TPS = 출력 토큰 ÷ 엔진 처리 초   ·   TPS 뒤 * 일부 측정   ·   시각 뒤 * 종료만 확인   ·   — 미측정   ·   ≈ 추정   ·   + 일부 제외";
+    public static bool InTurn(Entry e,string turn){return turn==""||turn==(e.Call?e.Parent:e.Id);}
+    public static List<Entry> Slice(List<Entry> rows,long from,long until,string source,string search){
+      return rows.Where(x=>x.Order>=from&&x.Order<until&&(String.IsNullOrEmpty(source)||x.App==source)&&
+        (search==""||(x.Label+" "+x.Project).IndexOf(search,StringComparison.CurrentCultureIgnoreCase)>=0)).ToList();
+    }
+    public static Figure Measure(int index,List<Entry> turns,CallTotals normal){
+      switch(index){
+        case 0:return new Figure(turns.Count,Entry.Num(turns.Count),"진행 중 "+turns.Count(x=>x.State=="live")+" · 완료 "+turns.Count(x=>x.State=="done"));
+        case 1:return new Figure(normal.Count,Entry.Num(normal.Count),"프록시 관측 "+normal.Observed+"건");
+        case 2:return new Figure(normal.Output,Entry.Num(normal.Output),"입력 "+Entry.Num(normal.Input));
+        case 3:return new Figure(normal.Speed,normal.Tps,"측정 "+normal.Measured+" / "+normal.Count+"건");
+        case 4:return new Figure(normal.Money,normal.Cost,"추정 "+Entry.Cash(normal.Predicted)+" · 제외 "+normal.Unpriced+"건");
+        default:throw new ArgumentOutOfRangeException("index");
+      }
+    }
+    public sealed class Figure {
+      public readonly double? Number;
+      public readonly string Text,Legend;
+      public Figure(double? number,string text,string legend){Number=number;Text=text;Legend=legend;}
+    }
     public static string Show(List<Entry> scope,string turn,Action<int,string,string> card){
-      var calls=scope.Where(x=>x.Call&&(turn==""||turn==x.Parent)).ToList();
-      var turns=scope.Where(x=>!x.Call&&(turn==""||turn==x.Id)).ToList();
+      var calls=scope.Where(x=>x.Call&&InTurn(x,turn)).ToList();
+      var turns=scope.Where(x=>!x.Call&&InTurn(x,turn)).ToList();
       var normal=new CallTotals(calls.Where(x=>!x.Compact));
       var compact=new CallTotals(calls.Where(x=>x.Compact));
-      card(0,Entry.Num(turns.Count),"진행 중 "+turns.Count(x=>x.State=="live")+" · 완료 "+turns.Count(x=>x.State=="done"));
-      card(1,Entry.Num(normal.Count),"프록시 관측 "+calls.Count(x=>!x.Compact&&x.Wire)+"건");
-      card(2,Entry.Num(normal.Output),"입력 "+Entry.Num(normal.Input));
-      card(3,normal.Tps,"측정 "+normal.Measured+" / "+normal.Count+"건");
-      card(4,normal.Cost,"추정 "+Entry.Cash(normal.Predicted)+" · 제외 "+normal.Unpriced+"건");
+      for(int i=0;i<Captions.Length;i++){
+        var value=Measure(i,turns,normal);
+        card(i,value.Text,value.Legend);
+      }
       return compact.Summary+"      |      전체 환산  "+Entry.PriceText(Entry.Costs(new[]{normal.Money,compact.Money}),
         Entry.Costs(new[]{normal.Predicted,compact.Predicted}),normal.Unpriced+compact.Unpriced>0);
     }

@@ -36,6 +36,17 @@ namespace Coroxy {
         Check(Math.Abs(parent.Money.Value-.04888)<1e-9&&compact.Money==.02896,"split cost");
         var label=Overview.Show(all,"",delegate(int i,string text,string legend){if(i==3)Check(text=="40.0","aggregate speed");});
         Check(label.Contains("$0.07784")&&label.Contains("$0.02896"),"overall price only once");
+        var cards=new string[5];
+        Overview.Show(all,turn,(i,value,detail)=>cards[i]=value);
+        for(int i=0;i<cards.Length;i++){
+          var query=new TrendQuery(i,"fixture",chat,"Codex","fix",turn,0,null,null,items=>items);
+          var series=query.Read(all,0,now+1);
+          Check(series.Total.Text==cards[i],"chart matches card "+i);
+          var point=series.Points.Single(v=>v!=null);
+          Check(point.Text==cards[i],"bin matches card "+i);
+          if(i==3)Check(point.Legend=="측정 2 / 3건","chart engine coverage");
+        }
+        Console.WriteLine("PASS all five charts: selected turn, compaction exclusion, engine TPS and estimated costs");
         var subset=parent.Subset(new List<Entry>{compact});
         Check(subset.Ordinary.Count==0&&subset.Output==null&&subset.Speed==null&&subset.Money==null&&subset.Compression.Money==compact.Money,"compact-only subset");
         c.Feed(Row.Of("type","quota","at",now,"bucket","primary","basis_points",1250,"minutes",10080));
