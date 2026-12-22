@@ -94,6 +94,8 @@ def resources(base, rid):
     if (src/"GUIDE.md").is_file():
         copy_file(src/"GUIDE.md",base/"GUIDE.md")
     notices = base/"notices"
+    copy_file(repo/"LICENSE", notices/"Coroxy.txt")
+    copy_file(repo/"THIRD_PARTY_NOTICES.md", notices/"README.txt")
     for item in json.loads((repo/"build-notices.json").read_text(encoding="utf-8")):
         path = repo/item["path"]
         if not path.is_file():

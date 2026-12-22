@@ -47,9 +47,9 @@ try{
    [IO.File]::WriteAllBytes($dest,$bytes)
  }
  $copyList=@('probe\forward_owner.py','probe\forward_events.py','monitor\access.py','monitor\relay.py','monitor\verify.ps1','Manage.ps1','Install.ps1','Register-Service.ps1','Remove-Service.ps1','runtime-files.json')
- foreach($file in @('GUIDE.md','notices\README.txt')){
-   if(Test-Path -LiteralPath $file -PathType Leaf){$copyList+=$file}
- }
+ Copy-Item -LiteralPath '.\LICENSE' -Destination (Join-Path $out 'notices\Coroxy.txt') -Force
+ Copy-Item -LiteralPath '.\THIRD_PARTY_NOTICES.md' -Destination (Join-Path $out 'notices\README.txt') -Force
+ if(Test-Path -LiteralPath 'GUIDE.md' -PathType Leaf){$copyList+='GUIDE.md'}
  foreach ($file in $copyList){
    if (Test-Path -LiteralPath $file -PathType Leaf){
      $target=Join-Path $out $file

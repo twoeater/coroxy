@@ -1,6 +1,9 @@
-# Publish only source code and build inputs from project directories.
+# Publish source, build inputs, the project README and license notices.
 *
 !/.gitignore
+!/README.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
 !/*.ps1
 !/runtime-files.json
 !/build-notices.json
