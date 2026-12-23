@@ -174,11 +174,11 @@ def bundle(rid, publish):
         (apps/"coroxy.desktop").write_text("[Desktop Entry]\nType=Application\nName=Coroxy\nComment=ChatGPT and Codex usage monitor\nExec=/opt/coroxy/Coroxy\nIcon=coroxy\nTerminal=false\nCategories=Utility;Development;\n")
         (stage/"DEBIAN").mkdir()
         (stage/"DEBIAN/control").write_text(
-            "Package: coroxy\nVersion: 2.2.3-1\nSection: utils\nPriority: optional\nArchitecture: "+arch+"\n"
+            "Package: coroxy\nVersion: 2.2.4-1\nSection: utils\nPriority: optional\nArchitecture: "+arch+"\n"
             "Maintainer: Coroxy Project <coroxy@localhost>\n"
             "Depends: libc6 (>= 2.35), libstdc++6, libgcc-s1, libsqlite3-0, libfontconfig1, libx11-6, libice6, libsm6, libxext6, libxi6, libxrandr2, libxcursor1, libxrender1, libxfixes3, libdbus-1-3, libssl3 | libssl3t64, libicu70 | libicu74 | libicu76 | libicu78, zlib1g, ca-certificates\n"
             "Description: Coroxy local ChatGPT and Codex monitor\n Desktop dashboard and per-user relay with embedded .NET and mitmdump.\n")
-        name="coroxy_2.2.3-1_"+arch+".deb"
+        name="coroxy_2.2.4-1_"+arch+".deb"
         subprocess.run(["dpkg-deb","--root-owner-group","-Zzstd","-z7","--build",stage,work/name],check=True)
     else:
         app = stage/"Coroxy.app"
@@ -190,7 +190,7 @@ def bundle(rid, publish):
         make_icns(contents/"Resources/Coroxy.icns")
         (contents/"Info.plist").write_bytes(plistlib.dumps({
             "CFBundleName":"Coroxy","CFBundleDisplayName":"Coroxy","CFBundleExecutable":"Coroxy",
-            "CFBundleIdentifier":"local.coroxy.desktop","CFBundleVersion":"223","CFBundleShortVersionString":"2.2.3",
+            "CFBundleIdentifier":"local.coroxy.desktop","CFBundleVersion":"224","CFBundleShortVersionString":"2.2.4",
             "CFBundlePackageType":"APPL","CFBundleIconFile":"Coroxy.icns","CFBundleDevelopmentRegion":"ko",
             "NSHighResolutionCapable":True,"LSMinimumSystemVersion":"14.0","NSPrincipalClass":"NSApplication"}))
         with tarfile.open(archive) as t:
@@ -201,7 +201,7 @@ def bundle(rid, publish):
         assert sha(helper)==before
         subprocess.run([signer,"verify",helper],check=True)
         verify_local_signature(contents)
-        name="Coroxy-2.2.3-macOS-"+("AppleSilicon" if rid=="osx-arm64" else "Intel")+".zip"
+        name="Coroxy-2.2.4-macOS-"+("AppleSilicon" if rid=="osx-arm64" else "Intel")+".zip"
         write_zip(app,work/name)
     copy_file(work/name,output/name)
     print(sha(output/name),name,flush=True)
@@ -237,5 +237,5 @@ if __name__=="__main__":
         subprocess.run(["dotnet","publish","-c","Release","-r",rid,"--self-contained","--no-restore","-o",publish,"-v:q",*flags],cwd=project,check=True)
         bundle(rid,publish)
     if len(targets)==4:
-        paths=sorted(list(output.glob("coroxy_2.2.3-1_*.deb"))+list(output.glob("Coroxy-2.2.3-macOS-*.zip")))
+        paths=sorted(list(output.glob("coroxy_2.2.4-1_*.deb"))+list(output.glob("Coroxy-2.2.4-macOS-*.zip")))
         (output/"SHA256SUMS").write_text("".join(sha(p)+"  "+p.name+"\n" for p in paths))

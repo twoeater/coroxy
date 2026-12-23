@@ -84,7 +84,9 @@ sealed partial class Dashboard:Window {
         var main=Layout("*","61,147,54,*,182,24");main.Margin=new Thickness(21,14,21,10);Put(content,main,1);
         var hdr=Layout("*,Auto","*");var titles=new StackPanel{Spacing=4,VerticalAlignment=VerticalAlignment.Center};
         titles.Children.Add(head);titles.Children.Add(sub);Put(hdr,titles);var settings=Btn("연결 관리");
-        settings.Click+=(_,_)=>Settings();Put(hdr,Line(period,source,settings),1);Put(main,hdr);
+        var windowSettings=Btn("창 설정");
+        windowSettings.Click+=async (_,_)=>{if(!demo)await TrayDialog.Settings(this,preferences).ShowDialog(this);};
+        settings.Click+=(_,_)=>Settings();Put(hdr,Line(period,source,windowSettings,settings),1);Put(main,hdr);
         var cards=Layout("*,*,*,*,*","*");cards.Margin=new Thickness(-4,9,-4,43);
         var names=Overview.Captions;
         for(int i=0;i<5;i++){
@@ -265,7 +267,7 @@ sealed partial class Dashboard:Window {
         var stack=new StackPanel{Margin=new Thickness(22),Spacing=9};w.Content=stack;
         var header=Text("",17,Ink,true);var info=Text("",12,Muted);var msg=Text("",13,Teal,true);msg.TextWrapping=TextWrapping.Wrap;
         void Update(){
-            header.Text="Coroxy 2.2.3   ·   "+(Platform.Ready()?"프록시 준비됨":"프록시 연결 대기");
+            header.Text="Coroxy 2.2.4   ·   "+(Platform.Ready()?"프록시 준비됨":"프록시 연결 대기");
             info.Text="자동 실행 "+(Platform.Enabled?"켜짐":"꺼짐")+"    ·    "+Platform.Forward+"    ·    "+Health("mode","—")+
                 "\n최근 Codex "+Entry.At(Entry.L(Health("callLast")))+"    ·    일반 채팅 "+Entry.At(Entry.L(Health("chatLast")));
             if(Entry.Quota(health)!="")info.Text+="\n"+Entry.Quota(health);

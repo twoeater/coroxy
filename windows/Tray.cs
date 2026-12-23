@@ -6,7 +6,6 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
-using System.Windows.Media;
 using System.Windows.Threading;
 using Drawing=System.Drawing;
 using Forms=System.Windows.Forms;
@@ -21,6 +20,8 @@ namespace Coroxy {
     readonly Window window;
     readonly Application app;
     readonly bool probe;
+    readonly TrayPreferences preferences;
+    readonly Button settings;
     readonly EventWaitHandle show,update;
     readonly RegisteredWaitHandle showWait,updateWait;
     WindowState previous=WindowState.Normal;
@@ -30,8 +31,11 @@ namespace Coroxy {
     Window question;
     bool deciding,exiting,disposed;
 
-    public MonitorTray(Window owner,bool isProbe){
+    public MonitorTray(Window owner,bool isProbe,string settingsFolder=null){
       window=owner;probe=isProbe;app=Application.Current;
+      preferences=new TrayPreferences(probe,settingsFolder);
+      settings=(Button)window.FindName("WindowSettings");
+      settings.Click+=OnSettings;
       window.SourceInitialized+=OnSource;
       window.StateChanged+=OnState;
       window.Closing+=OnClosing;
@@ -81,6 +85,13 @@ namespace Coroxy {
       exiting=true;
       if(question!=null)question.Close();
     }
+    void OnSettings(object sender,RoutedEventArgs e){
+      if(!exiting&&!disposed&&!deciding&&question==null)ShowDialog(TrayDialog.Settings(window,preferences));
+    }
+    void ShowDialog(TrayDialog dialog){
+      question=dialog;
+      try{dialog.ShowDialog();}finally{question=null;}
+    }
     void Request(bool closing){
       if(deciding||disposed||exiting)return;
       deciding=true;
@@ -89,8 +100,16 @@ namespace Coroxy {
       window.Dispatcher.BeginInvoke(new Action(delegate{
         try{
           if(disposed||exiting)return;
+          preferences.Reload();
+          bool available=GetShellWindow()!=IntPtr.Zero;
+          var choice=preferences.ActionFor(closing,available);
+          if(!closing&&choice==TrayChoice.Default&&window.WindowState==WindowState.Minimized)return;
           if(window.WindowState==WindowState.Minimized)window.WindowState=previous;
-          var choice=Ask(new TrayPrompt(closing,probe,false));
+          if(choice==TrayChoice.Ask){
+            var dialog=TrayDialog.Prompt(window,preferences,closing,available);
+            ShowDialog(dialog);
+            choice=dialog.Choice;
+          }
           if(exiting||disposed||choice==TrayChoice.Cancel)return;
           if(choice==TrayChoice.Hide){
             try{ShowIcon();window.Hide();}
@@ -102,32 +121,6 @@ namespace Coroxy {
           else window.WindowState=WindowState.Minimized;
         }finally{deciding=false;}
       }));
-    }
-    TrayChoice Ask(TrayPrompt text){
-      var result=TrayChoice.Cancel;
-      var dialog=new Window{Owner=window,Title=text.Caption,WindowStartupLocation=WindowStartupLocation.CenterOwner,
-        ShowInTaskbar=false,Width=474,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,
-        Background=Brushes.White,FontFamily=window.FontFamily,FontSize=13};
-      var content=new StackPanel{Margin=new Thickness(24,21,24,20)};
-      content.Children.Add(new TextBlock{Text=text.Title,FontSize=19,FontWeight=FontWeights.Bold,Foreground=Brush(0x11263B)});
-      content.Children.Add(new TextBlock{Text=text.Detail,TextWrapping=TextWrapping.Wrap,LineHeight=22,
-        Foreground=Brush(0x435B72),Margin=new Thickness(0,10,0,20)});
-      var actions=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
-      foreach(var choice in new[]{TrayChoice.Cancel,TrayChoice.Default,TrayChoice.Hide}){
-        var button=new Button{Content=choice==TrayChoice.Hide?text.HideLabel:choice==TrayChoice.Default?text.DefaultLabel:"취소",
-          IsCancel=choice==TrayChoice.Cancel,IsDefault=choice==TrayChoice.Hide,MinWidth=70,
-          Style=window.TryFindResource(typeof(Button)) as Style,Margin=new Thickness(7,0,0,0)};
-        if(choice==TrayChoice.Hide){button.Background=button.BorderBrush=Brush(0x006E60);button.Foreground=Brushes.White;}
-        button.Click+=delegate{result=choice;dialog.Close();};
-        actions.Children.Add(button);
-      }
-      content.Children.Add(actions);dialog.Content=content;
-      question=dialog;
-      try{dialog.ShowDialog();}finally{question=null;}
-      return result;
-    }
-    static SolidColorBrush Brush(int rgb){
-      return new SolidColorBrush(Color.FromRgb((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb));
     }
     [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr handle);
     [DllImport("user32.dll")] static extern IntPtr GetShellWindow();
@@ -176,6 +169,7 @@ namespace Coroxy {
       if(disposed)return;
       disposed=true;
       if(source!=null&&!source.IsDisposed)source.RemoveHook(InterceptMinimize);
+      settings.Click-=OnSettings;
       window.SourceInitialized-=OnSource;window.StateChanged-=OnState;window.Closing-=OnClosing;
       app.SessionEnding-=OnSessionEnding;
       if(showWait!=null){showWait.Unregister(null);show.Dispose();}

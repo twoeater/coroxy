@@ -19,7 +19,7 @@ namespace Coroxy {
       if(relay.Ready)status["regular"]=relay.Pid;
       else status.Remove("regular");
       s.Db.Transaction(delegate{
-        s.Health("mode",status["mode"]);s.Health("runtime","C#");s.Health("version","2.2.3");
+        s.Health("mode",status["mode"]);s.Health("runtime","C#");s.Health("version","2.2.4");
         s.Health("regular",relay.Ready?"ready":"offline");
         s.Health("beat",now);s.Health("revision",s.Revision);
       });

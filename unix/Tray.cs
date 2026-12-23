@@ -2,9 +2,6 @@ using System;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using Tmds.DBus.Protocol;
@@ -14,6 +11,7 @@ namespace Coroxy;
 sealed partial class Dashboard {
     WindowState restoreState=WindowState.Normal;
     TrayIcon tray;
+    readonly TrayPreferences preferences=new(false);
     bool deciding,exiting;
 
     void BindTray(){
@@ -56,23 +54,31 @@ sealed partial class Dashboard {
         Dispatcher.UIThread.Post(async ()=>{
             try{
                 if(exiting)return;
+                preferences.Reload();
+                var choice=preferences.ActionFor(closing,true);
+                if(!closing&&choice==TrayChoice.Default&&WindowState==WindowState.Minimized)return;
                 if(WindowState==WindowState.Minimized)WindowState=restoreState;
-                var available=await TrayAvailable();
-                if(exiting)return;
-                var text=new TrayPrompt(closing,false,Platform.Mac);
-                var choice=await AskTray(text,available);
+                if(choice!=TrayChoice.Default){
+                    bool available=await TrayAvailable();
+                    if(exiting)return;
+                    choice=preferences.ActionFor(closing,available);
+                    if(choice==TrayChoice.Ask){
+                        var dialog=TrayDialog.Prompt(this,preferences,closing,available);
+                        await dialog.ShowDialog(this);
+                        choice=dialog.Choice;
+                        if(choice==TrayChoice.Hide&&!await TrayAvailable()){
+                            bottom.Text="트레이를 사용할 수 없어 창을 열어 두었습니다.";
+                            return;
+                        }
+                    }
+                }
                 if(exiting||choice==TrayChoice.Cancel)return;
                 if(choice==TrayChoice.Default){
                     if(closing)QuitMonitor();
                     else WindowState=WindowState.Minimized;
                     return;
                 }
-                if(!available||!await TrayAvailable()){
-                    bottom.Text="트레이를 사용할 수 없어 창을 열어 두었습니다.";
-                    return;
-                }
-                if(exiting)return;
-                tray??=MakeTray(text);
+                tray??=MakeTray();
                 tray.IsVisible=true;
                 timer.Stop();
                 Hide();
@@ -84,27 +90,9 @@ sealed partial class Dashboard {
             }finally{deciding=false;}
         });
     }
-    Task<TrayChoice> AskTray(TrayPrompt text,bool available){
-        var dialog=new Window{Title=text.Caption,Width=474,SizeToContent=SizeToContent.Height,
-            CanResize=false,CanMinimize=false,CanMaximize=false,ShowInTaskbar=false,FontFamily=FontFamily,
-            Background=Brushes.White,WindowStartupLocation=WindowStartupLocation.CenterOwner};
-        var body=new StackPanel{Margin=new Thickness(24,21,24,20),Spacing=10};
-        body.Children.Add(Text(available?text.Title:text.NoTrayTitle,19,Navy,true));
-        var info=Text(available?text.Detail:text.NoTrayDetail,13,Muted);
-        info.TextWrapping=TextWrapping.Wrap;info.LineHeight=22;body.Children.Add(info);
-        var cancel=Btn("취소");var normal=Btn(text.DefaultLabel);var hide=Btn(text.HideLabel);
-        cancel.Click+=(_,_)=>dialog.Close(TrayChoice.Cancel);
-        normal.Click+=(_,_)=>dialog.Close(TrayChoice.Default);
-        hide.Click+=(_,_)=>dialog.Close(TrayChoice.Hide);
-        dialog.KeyDown+=(_,e)=>{if(e.Key==Key.Escape)dialog.Close(TrayChoice.Cancel);};
-        Choose(hide,true);hide.IsEnabled=available;hide.IsDefault=available;
-        var actions=Line(cancel,normal,hide);actions.HorizontalAlignment=HorizontalAlignment.Right;
-        actions.Margin=new Thickness(0,10,0,0);body.Children.Add(actions);dialog.Content=body;
-        return dialog.ShowDialog<TrayChoice>(this);
-    }
-    TrayIcon MakeTray(TrayPrompt text){
+    TrayIcon MakeTray(){
         var open=new NativeMenuItem("창 열기");
-        var quit=new NativeMenuItem(text.QuitLabel);
+        var quit=new NativeMenuItem("모니터 종료");
         open.Click+=(_,_)=>RestoreMonitor();quit.Click+=(_,_)=>QuitMonitor();
         var menu=new NativeMenu{Items={open,new NativeMenuItemSeparator(),quit}};
         var icon=new TrayIcon{Icon=Icon,ToolTipText="Coroxy",Menu=menu};

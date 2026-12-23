@@ -85,6 +85,7 @@
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
         <ComboBox x:Name="Period" Width="126" Margin="0,0,7,0" ToolTip="조회 기간"/>
         <ComboBox x:Name="Source" Width="109" Margin="0,0,7,0" ToolTip="제품"/>
+        <Button x:Name="WindowSettings" Content="창 설정" Padding="12,7" Margin="0,0,7,0" ToolTip="최소화와 닫기 동작 설정"/>
         <Button x:Name="Settings" Content="연결 관리" Padding="12,7"/>
       </StackPanel>
       <StackPanel Margin="0,0,16,0">
